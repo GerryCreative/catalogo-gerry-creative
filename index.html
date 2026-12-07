@@ -43,10 +43,9 @@
   .hero{background:linear-gradient(135deg,var(--azul) 0%,#1a0a9e 55%,var(--azul-brillante) 100%);color:var(--blanco);padding:44px 0 40px;}
   .hero-in{max-width:1100px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;}
   @media (max-width:820px){ .hero-in{grid-template-columns:1fr;} }
-  .hero-logo-card{background:#fff;border-radius:18px;padding:16px 20px;display:inline-block;box-shadow:0 6px 24px rgba(0,0,0,.28);margin-bottom:16px;}
-  .hero-logo{height:200px;width:auto;display:block;}
+  .hero-logo{width:340px;max-width:85%;height:auto;margin-bottom:16px;}
   .hero h1{margin:0 0 10px;font-size:34px;line-height:1.15;}
-  @media (max-width:520px){ .hero h1{font-size:27px;} .hero-logo{height:160px;} }
+  @media (max-width:520px){ .hero h1{font-size:27px;} .hero-logo{width:280px;} }
   .hero p{margin:0 0 20px;font-size:17px;color:#dbe4ff;}
   .hero-botones{display:flex;gap:12px;flex-wrap:wrap;}
   .btn{border-radius:999px;padding:12px 22px;font-weight:700;text-decoration:none;display:inline-block;font-size:16px;}
@@ -96,7 +95,7 @@
   .btn-wa{display:block;text-align:center;background:var(--verde-wa);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:13px 16px;border-radius:999px;margin-top:auto;}
   .btn-wa:hover{background:var(--verde-wa-oscuro);}
   .idea-visual{background:linear-gradient(135deg,#e6e9ff,#f7f8ff);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;}
-  .idea-visual img{height:120px;width:auto;}
+  .idea-visual img{max-width:75%;height:auto;}
 
   /* Mayoreo */
   .mayoreo{background:var(--azul);color:#fff;border-radius:18px;padding:28px;margin-top:10px;}
@@ -119,7 +118,7 @@
   /* Pie */
   footer{background:#fff;margin-top:40px;border-top:3px solid var(--azul);}
   .pie-in{max-width:1100px;margin:0 auto;padding:28px 16px;display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start;}
-  .pie-in img{height:140px;width:auto;}
+  .pie-in img{width:220px;max-width:100%;height:auto;}
   .pie-in h3{margin:0 0 8px;color:var(--azul);}
   .pie-in p{margin:4px 0;color:var(--texto-gris);}
   .pie-in a{color:var(--azul-brillante);}
@@ -132,8 +131,7 @@
 
 <header>
   <div class="header-in">
-    <img src="assets/logo-blanco.png" alt="Gerry Creative">
-    <span class="nombre">Gerry Creative</span>
+    <img src="assets/logo-nombre-blanco.png" alt="Gerry Creative">
     <nav>
       <a href="#catalogo">Catálogo</a>
       <a href="#mayoreo">Mayoreo</a>
@@ -146,7 +144,7 @@
 <section class="hero">
   <div class="hero-in">
     <div>
-      <div class="hero-logo-card"><img class="hero-logo" src="assets/logo-original.png" alt="Gerry Creative"></div>
+      <img class="hero-logo" src="assets/logo-nombre-blanco.png" alt="Gerry Creative">
       <h1>Tu idea, llevada a la realidad en 3D</h1>
       <p>Hacemos impresión 3D personalizada: llaveros, esferas con luz, figuras y más. Elige tu producto, arma tu precotización y pídelo por WhatsApp.</p>
       <div class="hero-botones">
@@ -330,7 +328,7 @@
       </article>
 
       <article class="tarjeta tarjeta-idea" data-categoria="idea">
-        <div class="idea-visual"><img src="assets/logo-original-iso.png" alt="Gerry Creative"></div>
+        <div class="idea-visual"><img src="assets/logo-nombre-azul.png" alt="Gerry Creative"></div>
         <div class="tarjeta-cuerpo">
           <h3>¿Tienes otra idea?</h3>
           <p class="descripcion">Cuéntanos tu idea y te la cotizamos. Hacemos piezas personalizadas en impresión 3D para regalos, negocios y colecciones.</p>
@@ -392,7 +390,7 @@
 
 <footer id="contacto">
   <div class="pie-in">
-    <img src="assets/logo-original.png" alt="Gerry Creative">
+    <img src="assets/logo-nombre-azul.png" alt="Gerry Creative">
     <div>
       <h3>Contacto</h3>
       <p>WhatsApp: <a href="https://wa.me/525628082409?text=Hola%2C%20quisiera%20informaci%C3%B3n%20del%20cat%C3%A1logo%20de%20Gerry%20Creative.">56 2808 2409</a></p>
