@@ -37,7 +37,13 @@
   header nav{margin-left:auto;display:flex;gap:18px;align-items:center;}
   header nav a{color:var(--blanco);text-decoration:none;font-weight:600;font-size:15px;}
   header nav a:hover{text-decoration:underline;}
-  @media (max-width:720px){ header nav a{display:none;} .header-in .nombre{font-size:18px;} }
+  @media (max-width:720px){
+    header nav{display:none;position:absolute;top:100%;right:0;background:var(--azul);flex-direction:column;align-items:flex-start;padding:8px 0;border-radius:0 0 0 14px;box-shadow:0 8px 20px rgba(0,0,0,.3);min-width:200px;}
+    header nav.abierto{display:flex;}
+    header nav a{display:block;padding:10px 20px;width:100%;}
+    .menu-boton{display:block;}
+    .header-in{position:relative;}
+  }
 
   /* Banner */
   .hero{background:linear-gradient(135deg,var(--azul) 0%,#1a0a9e 55%,var(--azul-brillante) 100%);color:var(--blanco);padding:44px 0 40px;}
@@ -98,11 +104,11 @@
   .tarjeta .descripcion{margin:0;color:var(--texto-gris);font-size:15px;}
   .tarjeta .precio{font-size:24px;font-weight:800;color:var(--azul);}
   .tarjeta .precio small{display:block;font-size:13px;font-weight:600;color:var(--texto-gris);}
-  .cantidad{display:flex;align-items:center;gap:10px;margin-top:2px;}
+  .cantidad{display:flex;align-items:center;gap:6px;margin-top:0;flex:1;border:2px solid #d9e2ff;border-radius:12px;padding:4px 8px;justify-content:space-between;}
   .cantidad label{font-weight:700;font-size:15px;}
   .cantidad .paso{width:36px;height:36px;border-radius:50%;border:2px solid var(--azul);background:#fff;color:var(--azul);font-size:20px;font-weight:800;cursor:pointer;line-height:1;}
   .cantidad .paso:hover{background:#e6e9ff;}
-  .cantidad input{width:76px;height:36px;text-align:center;font-size:16px;font-weight:700;border:2px solid #ccc;border-radius:8px;}
+  .cantidad input{width:56px;height:36px;text-align:center;font-size:16px;font-weight:700;border:0;border-radius:8px;background:transparent;}
   .total{font-size:18px;font-weight:800;}
   .total .leyenda-mayoreo{display:inline-block;background:#e7f9ee;color:#137333;border:1px solid #bfe8cd;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle;}
   .ahorro{color:#137333;font-weight:700;font-size:15px;}
@@ -111,6 +117,22 @@
   .btn-wa:hover{background:var(--verde-wa-oscuro);}
   .idea-visual{background:linear-gradient(135deg,#e6e9ff,#f7f8ff);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;}
   .idea-visual img{max-width:75%;height:auto;}
+  .insignia{font-size:12px;font-weight:800;letter-spacing:1.2px;color:var(--azul-brillante);margin:0;}
+  .ventajas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;}
+  .ventajas li{font-size:14px;color:var(--negro);padding-left:22px;position:relative;}
+  .ventajas li::before{content:"\u2713";position:absolute;left:0;color:#137333;font-weight:800;}
+  @media (max-width:420px){ .ventajas{grid-template-columns:1fr;} }
+  .cantidad-total{display:flex;gap:12px;align-items:stretch;margin-top:2px;}
+  .cantidad-total .total{flex:1;display:flex;align-items:center;justify-content:center;background:#f7f8ff;border:2px solid #d9e2ff;border-radius:12px;padding:8px 12px;font-size:16px;text-align:center;}
+  .galeria{position:relative;overflow:hidden;}
+  .galeria-pista{display:flex;transition:transform .5s ease;}
+  .galeria-pista img{width:100%;min-width:100%;aspect-ratio:4/3;object-fit:cover;}
+  .galeria-pista .img-esfera{object-position:center 18%;}
+  .galeria-interruptor{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.92);color:var(--negro);border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25);}
+  .galeria-puntos{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:8px;}
+  .galeria-puntos button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.55);cursor:pointer;padding:0;}
+  .galeria-puntos button.activo{background:#fff;}
+  .menu-boton{display:none;background:transparent;border:0;color:#fff;font-size:26px;cursor:pointer;padding:6px;margin-left:auto;}
 
   /* Mayoreo */
   .mayoreo{background:var(--azul);color:#fff;border-radius:18px;padding:28px;margin-top:10px;}
@@ -150,8 +172,8 @@
   .flotante{background:var(--verde-wa);color:#fff;text-decoration:none;font-weight:800;padding:13px 18px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:15px;}
   .flotante:hover{background:var(--verde-wa-oscuro);}
   .flotante-kaly{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.3);background:#fff;}
-  .flotante-globo{position:absolute;right:0;bottom:calc(100% + 10px);background:#fff;color:var(--negro);font-weight:700;font-size:14px;padding:10px 14px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.2);white-space:nowrap;animation:globo .5s ease .8s backwards;}
-  .flotante-globo::after{content:"";position:absolute;right:34px;bottom:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0;}
+  .flotante-globo{position:absolute;left:0;bottom:calc(100% + 10px);background:#fff;color:var(--negro);font-weight:700;font-size:14px;padding:10px 14px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.2);white-space:nowrap;animation:globo .5s ease .8s backwards;}
+  .flotante-globo::after{content:"";position:absolute;left:30px;bottom:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0;}
   @keyframes globo{from{opacity:0;transform:translateY(6px) scale(.95);}to{opacity:1;transform:none;}}
   @media (prefers-reduced-motion: reduce){ .flotante-globo{animation:none;} }
   .flotante:hover{background:var(--verde-wa-oscuro);}
@@ -168,6 +190,7 @@
       <a href="#como-pedir">Cómo pedir</a>
       <a href="#contacto">Contacto</a>
     </nav>
+    <button class="menu-boton" type="button" aria-label="Abrir menú">☰</button>
   </div>
 </header>
 
@@ -217,18 +240,39 @@
     <div class="grid">
 
       <article class="tarjeta" data-categoria="esferas" data-base="70" data-tipo="estandar" data-producto="Esfera navideña con luz">
-        <img class="foto esfera" src="assets/esfera.jpg" alt="Esfera navideña con luz personalizada con foto">
+        <div class="tarjeta-foto galeria" id="galeria-esfera">
+          <div class="galeria-pista">
+            <img class="foto esfera" src="assets/esfera.jpg" alt="Esfera navideña con luz personalizada con foto">
+            <img class="foto" src="assets/esfera-apagada.jpg" alt="Esfera navideña apagada, se ve blanca">
+            <img class="foto" src="assets/esfera-2.jpg" alt="Esfera navideña con luz con foto de perrito">
+            <img class="foto" src="assets/esfera-3.jpg" alt="Dos esferas navideñas con luz">
+          </div>
+          <button class="galeria-interruptor" type="button">Ver apagada</button>
+          <div class="galeria-puntos">
+            <button type="button" aria-label="Foto 1"></button>
+            <button type="button" aria-label="Foto 2"></button>
+            <button type="button" aria-label="Foto 3"></button>
+            <button type="button" aria-label="Foto 4"></button>
+          </div>
+        </div>
         <div class="tarjeta-cuerpo">
+          <p class="insignia">PRODUCTO PERSONALIZADO</p>
           <h3>Esfera navideña con luz</h3>
-          <p class="descripcion">Esfera personalizada con tu foto. Apagada se ve normal, encendida aparece tu foto.</p>
-          <div class="precio">$70 c/u</div>
+          <p class="descripcion">Esfera personalizada con tu foto. Apagada se ve normal, encendida revela tu fotografía con luz cálida.</p>
+          <ul class="ventajas">
+            <li>Luz LED cálida integrada</li>
+            <li>Foto 3D personalizada</li>
+            <li>Incluye base y pilas</li>
+          </ul>
+          <div class="precio">$70 MXN c/u</div>
+          <div class="cantidad-total">
           <div class="cantidad">
-            <label for="cant-esfera">Cantidad:</label>
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
-            <input type="number" id="cant-esfera" class="cant" value="1" min="1" max="999">
+            <input type="number" id="cant-esfera" class="cant" value="1" min="1" max="999" aria-label="Cantidad">
             <button type="button" class="paso" data-accion="mas" aria-label="Agregar una pieza">+</button>
           </div>
           <div class="total">Total estimado: <span class="total-valor">$70</span><span class="leyenda-mayoreo" hidden>precio de mayoreo aplicado</span></div>
+          </div>
           <div class="ahorro" hidden></div>
           <p class="leyenda">Esto es una precotización: los costos pueden variar según el diseño, tamaño y colores.</p>
           <a class="btn-wa" href="https://wa.me/525628082409?text=Hola%2C%20me%20interesa%20esta%20precotizaci%C3%B3n%20del%20cat%C3%A1logo%20de%20Gerry%20Creative%3A%0A%0A%E2%80%A2%20Producto%3A%20Esfera%20navide%C3%B1a%20con%20luz%0A%E2%80%A2%20Cantidad%3A%201%20pieza%0A%E2%80%A2%20Precio%20por%20pieza%3A%20%2470%0A%E2%80%A2%20Total%20estimado%3A%20%2470%0A%0AEntiendo%20que%20esto%20es%20una%20precotizaci%C3%B3n%20y%20que%20el%20precio%20final%20puede%20variar%20seg%C3%BAn%20el%20dise%C3%B1o%2C%20tama%C3%B1o%20y%20colores.%0A%C2%BFMe%20confirmas%20el%20precio%20final%2C%20por%20favor%3F">Enviar precotización (1 pz · $70)</a>
@@ -238,16 +282,23 @@
       <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="estandar" data-producto="Llaveros con logo">
         <img class="foto" src="assets/llavero-logo.jpg" alt="Llavero con logo de negocio">
         <div class="tarjeta-cuerpo">
+          <p class="insignia">PRODUCTO PERSONALIZADO</p>
           <h3>Llaveros con logo</h3>
           <p class="descripcion">Llaveros planos con el logo de tu negocio o evento, en los colores que quieras.</p>
-          <div class="precio">desde $25 c/u</div>
+          <ul class="ventajas">
+            <li>Tu logo o diseño</li>
+            <li>Colores a elegir</li>
+            <li>Con arillo incluido</li>
+          </ul>
+          <div class="precio">desde $25 MXN c/u</div>
+          <div class="cantidad-total">
           <div class="cantidad">
-            <label for="cant-logo">Cantidad:</label>
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
-            <input type="number" id="cant-logo" class="cant" value="1" min="1" max="999">
+            <input type="number" id="cant-logo" class="cant" value="1" min="1" max="999" aria-label="Cantidad">
             <button type="button" class="paso" data-accion="mas" aria-label="Agregar una pieza">+</button>
           </div>
           <div class="total">Total estimado: <span class="total-valor">$25</span><span class="leyenda-mayoreo" hidden>precio de mayoreo aplicado</span></div>
+          </div>
           <div class="ahorro" hidden></div>
           <p class="leyenda">Esto es una precotización: los costos pueden variar según el diseño, tamaño y colores.</p>
           <a class="btn-wa" href="https://wa.me/525628082409?text=Hola%2C%20me%20interesa%20esta%20precotizaci%C3%B3n%20del%20cat%C3%A1logo%20de%20Gerry%20Creative%3A%0A%0A%E2%80%A2%20Producto%3A%20Llaveros%20con%20logo%0A%E2%80%A2%20Cantidad%3A%201%20pieza%0A%E2%80%A2%20Precio%20por%20pieza%3A%20%2425%0A%E2%80%A2%20Total%20estimado%3A%20%2425%0A%0AEntiendo%20que%20esto%20es%20una%20precotizaci%C3%B3n%20y%20que%20el%20precio%20final%20puede%20variar%20seg%C3%BAn%20el%20dise%C3%B1o%2C%20tama%C3%B1o%20y%20colores.%0A%C2%BFMe%20confirmas%20el%20precio%20final%2C%20por%20favor%3F">Enviar precotización (1 pz · $25)</a>
@@ -257,16 +308,23 @@
       <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="estandar" data-producto="Llaveros con QR">
         <img class="foto" src="assets/llavero-qr.jpg" alt="Llavero con código QR">
         <div class="tarjeta-cuerpo">
+          <p class="insignia">PRODUCTO PERSONALIZADO</p>
           <h3>Llaveros con QR</h3>
           <p class="descripcion">Llavero con código QR que abre tu WhatsApp, tu menú o tu página. Ideal para negocios.</p>
-          <div class="precio">desde $25 c/u</div>
+          <ul class="ventajas">
+            <li>QR que abre tu WhatsApp o página</li>
+            <li>Con arillo incluido</li>
+            <li>Ideal para negocios</li>
+          </ul>
+          <div class="precio">desde $25 MXN c/u</div>
+          <div class="cantidad-total">
           <div class="cantidad">
-            <label for="cant-qr">Cantidad:</label>
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
-            <input type="number" id="cant-qr" class="cant" value="1" min="1" max="999">
+            <input type="number" id="cant-qr" class="cant" value="1" min="1" max="999" aria-label="Cantidad">
             <button type="button" class="paso" data-accion="mas" aria-label="Agregar una pieza">+</button>
           </div>
           <div class="total">Total estimado: <span class="total-valor">$25</span><span class="leyenda-mayoreo" hidden>precio de mayoreo aplicado</span></div>
+          </div>
           <div class="ahorro" hidden></div>
           <p class="leyenda">Esto es una precotización: los costos pueden variar según el diseño, tamaño y colores.</p>
           <a class="btn-wa" href="https://wa.me/525628082409?text=Hola%2C%20me%20interesa%20esta%20precotizaci%C3%B3n%20del%20cat%C3%A1logo%20de%20Gerry%20Creative%3A%0A%0A%E2%80%A2%20Producto%3A%20Llaveros%20con%20QR%0A%E2%80%A2%20Cantidad%3A%201%20pieza%0A%E2%80%A2%20Precio%20por%20pieza%3A%20%2425%0A%E2%80%A2%20Total%20estimado%3A%20%2425%0A%0AEntiendo%20que%20esto%20es%20una%20precotizaci%C3%B3n%20y%20que%20el%20precio%20final%20puede%20variar%20seg%C3%BAn%20el%20dise%C3%B1o%2C%20tama%C3%B1o%20y%20colores.%0A%C2%BFMe%20confirmas%20el%20precio%20final%2C%20por%20favor%3F">Enviar precotización (1 pz · $25)</a>
@@ -276,16 +334,23 @@
       <article class="tarjeta" data-categoria="llaveros" data-base="20" data-tipo="estandar" data-producto="Llaveros con forma personalizada">
         <img class="foto" src="assets/llavero-forma.jpg" alt="Llaveros con forma personalizada">
         <div class="tarjeta-cuerpo">
+          <p class="insignia">PRODUCTO PERSONALIZADO</p>
           <h3>Llaveros con forma personalizada</h3>
           <p class="descripcion">Llaveros con la forma que tú quieras: figuras, personajes, objetos y más.</p>
-          <div class="precio">desde $20 c/u</div>
+          <ul class="ventajas">
+            <li>La forma que tú quieras</li>
+            <li>Figuras, personajes y objetos</li>
+            <li>Con arillo incluido</li>
+          </ul>
+          <div class="precio">desde $20 MXN c/u</div>
+          <div class="cantidad-total">
           <div class="cantidad">
-            <label for="cant-forma">Cantidad:</label>
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
-            <input type="number" id="cant-forma" class="cant" value="1" min="1" max="999">
+            <input type="number" id="cant-forma" class="cant" value="1" min="1" max="999" aria-label="Cantidad">
             <button type="button" class="paso" data-accion="mas" aria-label="Agregar una pieza">+</button>
           </div>
           <div class="total">Total estimado: <span class="total-valor">$20</span><span class="leyenda-mayoreo" hidden>precio de mayoreo aplicado</span></div>
+          </div>
           <div class="ahorro" hidden></div>
           <p class="leyenda">Esto es una precotización: los costos pueden variar según el diseño, tamaño y colores.</p>
           <a class="btn-wa" href="https://wa.me/525628082409?text=Hola%2C%20me%20interesa%20esta%20precotizaci%C3%B3n%20del%20cat%C3%A1logo%20de%20Gerry%20Creative%3A%0A%0A%E2%80%A2%20Producto%3A%20Llaveros%20con%20forma%20personalizada%0A%E2%80%A2%20Cantidad%3A%201%20pieza%0A%E2%80%A2%20Precio%20por%20pieza%3A%20%2420%0A%E2%80%A2%20Total%20estimado%3A%20%2420%0A%0AEntiendo%20que%20esto%20es%20una%20precotizaci%C3%B3n%20y%20que%20el%20precio%20final%20puede%20variar%20seg%C3%BAn%20el%20dise%C3%B1o%2C%20tama%C3%B1o%20y%20colores.%0A%C2%BFMe%20confirmas%20el%20precio%20final%2C%20por%20favor%3F">Enviar precotización (1 pz · $20)</a>
@@ -295,16 +360,23 @@
       <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="doomsday" data-producto="Llaveros Avengers: Doomsday">
         <img class="foto" src="assets/doomsday.jpg" alt="Llaveros Avengers Doomsday">
         <div class="tarjeta-cuerpo">
+          <p class="insignia">COLECCIÓN</p>
           <h3>Llaveros Avengers: Doomsday</h3>
           <p class="descripcion">Logo de Doomsday, logo de Marvel, A de Avengers y máscara de Doctor Doom.</p>
-          <div class="precio">$25 c/u<small>Paquete de 4 por $85</small></div>
+          <ul class="ventajas">
+            <li>Logo de Doomsday y de Marvel</li>
+            <li>A de Avengers y máscara de Doctor Doom</li>
+            <li>Paquete de 4 por $85</li>
+          </ul>
+          <div class="precio">$25 MXN c/u<small>Paquete de 4 por $85</small></div>
+          <div class="cantidad-total">
           <div class="cantidad">
-            <label for="cant-doomsday">Cantidad:</label>
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
-            <input type="number" id="cant-doomsday" class="cant" value="1" min="1" max="999">
+            <input type="number" id="cant-doomsday" class="cant" value="1" min="1" max="999" aria-label="Cantidad">
             <button type="button" class="paso" data-accion="mas" aria-label="Agregar una pieza">+</button>
           </div>
           <div class="total">Total estimado: <span class="total-valor">$25</span><span class="leyenda-mayoreo" hidden>precio de mayoreo aplicado</span></div>
+          </div>
           <div class="ahorro" hidden></div>
           <p class="leyenda">Esto es una precotización: los costos pueden variar según el diseño, tamaño y colores.</p>
           <a class="btn-wa" href="https://wa.me/525628082409?text=Hola%2C%20me%20interesa%20esta%20precotizaci%C3%B3n%20del%20cat%C3%A1logo%20de%20Gerry%20Creative%3A%0A%0A%E2%80%A2%20Producto%3A%20Llaveros%20Avengers%3A%20Doomsday%0A%E2%80%A2%20Cantidad%3A%201%20pieza%0A%E2%80%A2%20Precio%20por%20pieza%3A%20%2425%0A%E2%80%A2%20Total%20estimado%3A%20%2425%0A%0AEntiendo%20que%20esto%20es%20una%20precotizaci%C3%B3n%20y%20que%20el%20precio%20final%20puede%20variar%20seg%C3%BAn%20el%20dise%C3%B1o%2C%20tama%C3%B1o%20y%20colores.%0A%C2%BFMe%20confirmas%20el%20precio%20final%2C%20por%20favor%3F">Enviar precotización (1 pz · $25)</a>
@@ -314,16 +386,23 @@
       <article class="tarjeta" data-categoria="figuras" data-base="190" data-tipo="estandar" data-producto="Mario combo">
         <img class="foto" src="assets/mario.jpg" alt="Gorra de Mario y honguito en impresión 3D">
         <div class="tarjeta-cuerpo">
+          <p class="insignia">COLECCIÓN</p>
           <h3>Mario combo</h3>
           <p class="descripcion">Gorra de Mario con textura tejida y honguito. Llévalos juntos en combo.</p>
-          <div class="precio">$190 combo<small>Gorra $160 c/u · Honguito $70 c/u</small></div>
+          <ul class="ventajas">
+            <li>Gorra con textura tejida</li>
+            <li>Honguito coleccionable</li>
+            <li>Figuras en multicolor</li>
+          </ul>
+          <div class="precio">$190 MXN combo<small>Gorra $160 · Honguito $70</small></div>
+          <div class="cantidad-total">
           <div class="cantidad">
-            <label for="cant-mario">Cantidad:</label>
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar un combo">−</button>
-            <input type="number" id="cant-mario" class="cant" value="1" min="1" max="999">
+            <input type="number" id="cant-mario" class="cant" value="1" min="1" max="999" aria-label="Cantidad">
             <button type="button" class="paso" data-accion="mas" aria-label="Agregar un combo">+</button>
           </div>
           <div class="total">Total estimado: <span class="total-valor">$190</span><span class="leyenda-mayoreo" hidden>precio de mayoreo aplicado</span></div>
+          </div>
           <div class="ahorro" hidden></div>
           <p class="leyenda">Esto es una precotización: los costos pueden variar según el diseño, tamaño y colores.</p>
           <a class="btn-wa" href="https://wa.me/525628082409?text=Hola%2C%20me%20interesa%20esta%20precotizaci%C3%B3n%20del%20cat%C3%A1logo%20de%20Gerry%20Creative%3A%0A%0A%E2%80%A2%20Producto%3A%20Mario%20combo%0A%E2%80%A2%20Cantidad%3A%201%20pieza%0A%E2%80%A2%20Precio%20por%20pieza%3A%20%24190%0A%E2%80%A2%20Total%20estimado%3A%20%24190%0A%0AEntiendo%20que%20esto%20es%20una%20precotizaci%C3%B3n%20y%20que%20el%20precio%20final%20puede%20variar%20seg%C3%BAn%20el%20dise%C3%B1o%2C%20tama%C3%B1o%20y%20colores.%0A%C2%BFMe%20confirmas%20el%20precio%20final%2C%20por%20favor%3F">Enviar precotización (1 pz · $190)</a>
@@ -333,16 +412,23 @@
       <article class="tarjeta" data-categoria="figuras" data-base="60" data-tipo="varita" data-producto="Varita de Saúco">
         <img class="foto" src="assets/varita.jpg" alt="Varita de Saúco en impresión 3D">
         <div class="tarjeta-cuerpo">
+          <p class="insignia">COLECCIÓN</p>
           <h3>Varita de Saúco</h3>
           <p class="descripcion">Varita mágica estilo Harry Potter, en varios diseños. Precio según el diseño.</p>
-          <div class="precio">$60 - $150</div>
+          <ul class="ventajas">
+            <li>Varios diseños disponibles</li>
+            <li>También de otros personajes</li>
+            <li>Con base de las Reliquias de la Muerte</li>
+          </ul>
+          <div class="precio">$60 - $150 MXN</div>
+          <div class="cantidad-total">
           <div class="cantidad">
-            <label for="cant-varita">Cantidad:</label>
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
-            <input type="number" id="cant-varita" class="cant" value="1" min="1" max="999">
+            <input type="number" id="cant-varita" class="cant" value="1" min="1" max="999" aria-label="Cantidad">
             <button type="button" class="paso" data-accion="mas" aria-label="Agregar una pieza">+</button>
           </div>
           <div class="total">Total estimado: <span class="total-valor">desde $60</span><span class="leyenda-mayoreo" hidden>precio de mayoreo aplicado</span></div>
+          </div>
           <div class="ahorro" hidden></div>
           <p class="leyenda">Esto es una precotización: los costos pueden variar según el diseño, tamaño y colores.</p>
           <a class="btn-wa" href="https://wa.me/525628082409?text=Hola%2C%20me%20interesa%20esta%20precotizaci%C3%B3n%20del%20cat%C3%A1logo%20de%20Gerry%20Creative%3A%0A%0A%E2%80%A2%20Producto%3A%20Varita%20de%20Sa%C3%BAco%0A%E2%80%A2%20Cantidad%3A%201%20pieza%0A%E2%80%A2%20Precio%20por%20pieza%3A%20desde%20%2460%0A%E2%80%A2%20Total%20estimado%3A%20desde%20%2460%0A%0AEntiendo%20que%20esto%20es%20una%20precotizaci%C3%B3n%20y%20que%20el%20precio%20final%20puede%20variar%20seg%C3%BAn%20el%20dise%C3%B1o%2C%20tama%C3%B1o%20y%20colores.%0A%C2%BFMe%20confirmas%20el%20precio%20final%2C%20por%20favor%3F">Enviar precotización (1 pz · desde $60)</a>
@@ -352,16 +438,23 @@
       <article class="tarjeta" data-categoria="accesorios" data-base="80" data-tipo="estandar" data-producto="Porta monedas para carro">
         <img class="foto" src="assets/porta-monedas.jpg" alt="Porta monedas para carro en impresión 3D">
         <div class="tarjeta-cuerpo">
+          <p class="insignia">PARA TU CARRO</p>
           <h3>Porta monedas para carro</h3>
           <p class="descripcion">Se pone en el porta vasos del carro. Con marcas de denominaciones para tus monedas.</p>
-          <div class="precio">$80 c/u</div>
+          <ul class="ventajas">
+            <li>Se pone en el porta vasos del carro</li>
+            <li>Marcas de denominaciones</li>
+            <li>Organiza tus monedas</li>
+          </ul>
+          <div class="precio">$80 MXN c/u</div>
+          <div class="cantidad-total">
           <div class="cantidad">
-            <label for="cant-porta">Cantidad:</label>
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
-            <input type="number" id="cant-porta" class="cant" value="1" min="1" max="999">
+            <input type="number" id="cant-porta" class="cant" value="1" min="1" max="999" aria-label="Cantidad">
             <button type="button" class="paso" data-accion="mas" aria-label="Agregar una pieza">+</button>
           </div>
           <div class="total">Total estimado: <span class="total-valor">$80</span><span class="leyenda-mayoreo" hidden>precio de mayoreo aplicado</span></div>
+          </div>
           <div class="ahorro" hidden></div>
           <p class="leyenda">Esto es una precotización: los costos pueden variar según el diseño, tamaño y colores.</p>
           <a class="btn-wa" href="https://wa.me/525628082409?text=Hola%2C%20me%20interesa%20esta%20precotizaci%C3%B3n%20del%20cat%C3%A1logo%20de%20Gerry%20Creative%3A%0A%0A%E2%80%A2%20Producto%3A%20Porta%20monedas%20para%20carro%0A%E2%80%A2%20Cantidad%3A%201%20pieza%0A%E2%80%A2%20Precio%20por%20pieza%3A%20%2480%0A%E2%80%A2%20Total%20estimado%3A%20%2480%0A%0AEntiendo%20que%20esto%20es%20una%20precotizaci%C3%B3n%20y%20que%20el%20precio%20final%20puede%20variar%20seg%C3%BAn%20el%20dise%C3%B1o%2C%20tama%C3%B1o%20y%20colores.%0A%C2%BFMe%20confirmas%20el%20precio%20final%2C%20por%20favor%3F">Enviar precotización (1 pz · $80)</a>
@@ -459,9 +552,9 @@
 </footer>
 
 <div class="flotante-contenedor">
-  <div class="flotante-globo">Escríbenos por WhatsApp</div>
+  <div class="flotante-globo">¡Escríbenos por WhatsApp!</div>
   <img class="flotante-kaly" src="assets/kaly-boton.jpg" alt="Kaly">
-  <a class="flotante" href="https://wa.me/525628082409?text=Hola%2C%20quisiera%20informaci%C3%B3n%20del%20cat%C3%A1logo%20de%20Gerry%20Creative.">WhatsApp</a>
+  <a class="flotante" href="https://wa.me/525628082409?text=Hola%2C%20quisiera%20informaci%C3%B3n%20del%20cat%C3%A1logo%20de%20Gerry%20Creative.">Chatear por WhatsApp</a>
 </div>
 
 <script>
@@ -622,6 +715,40 @@ document.addEventListener('DOMContentLoaded', function () {
   elementos.forEach(function (el) {
     el.classList.add('reveal');
     observador.observe(el);
+  });
+})();
+
+// ---------- Galería de la esfera ----------
+(function () {
+  var galeria = document.getElementById('galeria-esfera');
+  if (!galeria) return;
+  var pista = galeria.querySelector('.galeria-pista');
+  var fotos = pista.children.length;
+  var puntos = galeria.querySelectorAll('.galeria-puntos button');
+  var interruptor = galeria.querySelector('.galeria-interruptor');
+  var actual = 0;
+  function ir(n) {
+    actual = (n + fotos) % fotos;
+    pista.style.transform = 'translateX(-' + (actual * 100) + '%)';
+    puntos.forEach(function (p, i) { p.classList.toggle('activo', i === actual); });
+    interruptor.textContent = actual === 1 ? 'Ver encendida' : 'Ver apagada';
+  }
+  interruptor.addEventListener('click', function () { ir(actual === 1 ? 0 : 1); });
+  puntos.forEach(function (p, i) { p.addEventListener('click', function () { ir(i); }); });
+  ir(0);
+})();
+
+// ---------- Menú móvil ----------
+(function () {
+  var boton = document.querySelector('.menu-boton');
+  var nav = document.querySelector('header nav');
+  if (!boton || !nav) return;
+  boton.addEventListener('click', function () {
+    var abierto = nav.classList.toggle('abierto');
+    boton.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+  });
+  nav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { nav.classList.remove('abierto'); });
   });
 })();
 </script>
