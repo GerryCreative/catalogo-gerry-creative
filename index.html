@@ -131,6 +131,14 @@
   .galeria-puntos{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:8px;}
   .galeria-puntos button{width:10px;height:10px;border-radius:50%;border:0;background:rgba(255,255,255,.55);cursor:pointer;padding:0;}
   .galeria-puntos button.activo{background:#fff;}
+  .galeria-flecha{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.85);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);z-index:2;display:flex;align-items:center;justify-content:center;}
+  .galeria-flecha::before{content:"";width:10px;height:10px;border:solid var(--azul);border-width:0 3px 3px 0;}
+  .galeria-ant{left:10px;}
+  .galeria-ant::before{transform:rotate(135deg);margin-left:4px;}
+  .galeria-sig{right:10px;}
+  .galeria-sig::before{transform:rotate(-45deg);margin-right:4px;}
+  .galeria.solo .galeria-puntos,.galeria.solo .galeria-flecha{display:none;}
+  .nota-mayoreo{font-size:13px;color:var(--texto-gris);margin:6px 0 0;}
   .menu-boton{display:none;background:transparent;border:0;color:#fff;font-size:26px;cursor:pointer;padding:6px;margin-left:auto;}
 
   /* Mayoreo */
@@ -247,6 +255,8 @@
             <img class="foto" src="assets/esfera-3.jpg" alt="Dos esferas navideñas con luz">
           </div>
           <button class="galeria-interruptor" type="button">Ver apagada</button>
+          <button class="galeria-flecha galeria-ant" type="button" aria-label="Foto anterior"></button>
+          <button class="galeria-flecha galeria-sig" type="button" aria-label="Foto siguiente"></button>
           <div class="galeria-puntos">
             <button type="button" aria-label="Foto 1"></button>
             <button type="button" aria-label="Foto 2"></button>
@@ -263,7 +273,8 @@
             <li>Foto 3D personalizada</li>
             <li>Incluye base y pilas</li>
           </ul>
-          <div class="precio">$70 MXN c/u</div>
+          <div class="precio">$70 MXN c/u*</div>
+          <p class="nota-mayoreo">*Mayoreo a partir de 10 piezas</p>
           <div class="cantidad-total">
           <div class="cantidad">
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
@@ -279,7 +290,16 @@
       </article>
 
       <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="estandar" data-producto="Llaveros con logo">
-        <img class="foto" src="assets/llavero-logo.jpg" alt="Llavero con logo de negocio">
+        <div class="tarjeta-foto galeria">
+          <div class="galeria-pista">
+            <img class="foto" src="assets/llavero-logo.jpg" alt="Llavero con logo de negocio">
+          </div>
+          <button class="galeria-flecha galeria-ant" type="button" aria-label="Foto anterior"></button>
+          <button class="galeria-flecha galeria-sig" type="button" aria-label="Foto siguiente"></button>
+          <div class="galeria-puntos">
+            <button type="button" aria-label="Foto 1"></button>
+          </div>
+        </div>
         <div class="tarjeta-cuerpo">
           <p class="insignia">PRODUCTO PERSONALIZADO</p>
           <h3>Llaveros con logo</h3>
@@ -289,7 +309,8 @@
             <li>Colores a elegir</li>
             <li>Con arillo incluido</li>
           </ul>
-          <div class="precio">desde $25 MXN c/u</div>
+          <div class="precio">desde $25 MXN c/u*</div>
+          <p class="nota-mayoreo">*Mayoreo a partir de 10 piezas</p>
           <div class="cantidad-total">
           <div class="cantidad">
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
@@ -305,7 +326,16 @@
       </article>
 
       <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="estandar" data-producto="Llaveros con QR">
-        <img class="foto" src="assets/llavero-qr.jpg" alt="Llavero con código QR">
+        <div class="tarjeta-foto galeria">
+          <div class="galeria-pista">
+            <img class="foto" src="assets/llavero-qr.jpg" alt="Llavero con código QR">
+          </div>
+          <button class="galeria-flecha galeria-ant" type="button" aria-label="Foto anterior"></button>
+          <button class="galeria-flecha galeria-sig" type="button" aria-label="Foto siguiente"></button>
+          <div class="galeria-puntos">
+            <button type="button" aria-label="Foto 1"></button>
+          </div>
+        </div>
         <div class="tarjeta-cuerpo">
           <p class="insignia">PRODUCTO PERSONALIZADO</p>
           <h3>Llaveros con QR</h3>
@@ -315,7 +345,8 @@
             <li>Con arillo incluido</li>
             <li>Ideal para negocios</li>
           </ul>
-          <div class="precio">desde $25 MXN c/u</div>
+          <div class="precio">desde $25 MXN c/u*</div>
+          <p class="nota-mayoreo">*Mayoreo a partir de 10 piezas</p>
           <div class="cantidad-total">
           <div class="cantidad">
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
@@ -331,7 +362,16 @@
       </article>
 
       <article class="tarjeta" data-categoria="llaveros" data-base="20" data-tipo="estandar" data-producto="Llaveros con forma personalizada">
-        <img class="foto" src="assets/llavero-forma.jpg" alt="Llaveros con forma personalizada">
+        <div class="tarjeta-foto galeria">
+          <div class="galeria-pista">
+            <img class="foto" src="assets/llavero-forma.jpg" alt="Llaveros con forma personalizada">
+          </div>
+          <button class="galeria-flecha galeria-ant" type="button" aria-label="Foto anterior"></button>
+          <button class="galeria-flecha galeria-sig" type="button" aria-label="Foto siguiente"></button>
+          <div class="galeria-puntos">
+            <button type="button" aria-label="Foto 1"></button>
+          </div>
+        </div>
         <div class="tarjeta-cuerpo">
           <p class="insignia">PRODUCTO PERSONALIZADO</p>
           <h3>Llaveros con forma personalizada</h3>
@@ -341,7 +381,8 @@
             <li>Figuras, personajes y objetos</li>
             <li>Con arillo incluido</li>
           </ul>
-          <div class="precio">desde $20 MXN c/u</div>
+          <div class="precio">desde $20 MXN c/u*</div>
+          <p class="nota-mayoreo">*Mayoreo a partir de 10 piezas</p>
           <div class="cantidad-total">
           <div class="cantidad">
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
@@ -357,7 +398,16 @@
       </article>
 
       <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="doomsday" data-producto="Llaveros Avengers: Doomsday">
-        <img class="foto" src="assets/doomsday.jpg" alt="Llaveros Avengers Doomsday">
+        <div class="tarjeta-foto galeria">
+          <div class="galeria-pista">
+            <img class="foto" src="assets/doomsday.jpg" alt="Llaveros Avengers Doomsday">
+          </div>
+          <button class="galeria-flecha galeria-ant" type="button" aria-label="Foto anterior"></button>
+          <button class="galeria-flecha galeria-sig" type="button" aria-label="Foto siguiente"></button>
+          <div class="galeria-puntos">
+            <button type="button" aria-label="Foto 1"></button>
+          </div>
+        </div>
         <div class="tarjeta-cuerpo">
           <p class="insignia">COLECCIÓN</p>
           <h3>Llaveros Avengers: Doomsday</h3>
@@ -367,7 +417,8 @@
             <li>A de Avengers y máscara de Doctor Doom</li>
             <li>Paquete de 4 por $85</li>
           </ul>
-          <div class="precio">$25 MXN c/u<small>Paquete de 4 por $85</small></div>
+          <div class="precio">$25 MXN c/u*<small>Paquete de 4 por $85</small></div>
+          <p class="nota-mayoreo">*Mayoreo a partir de 10 piezas</p>
           <div class="cantidad-total">
           <div class="cantidad">
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
@@ -383,7 +434,22 @@
       </article>
 
       <article class="tarjeta" data-categoria="llaveros" data-base="35" data-tipo="estandar" data-producto="Llavero portacelular">
-        <img class="foto" src="assets/portacelular.jpg" alt="Llavero portacelular, soporte plegable para celular">
+        <div class="tarjeta-foto galeria">
+          <div class="galeria-pista">
+            <img class="foto" src="assets/portacelular.jpg" alt="Llavero portacelular con el celular puesto">
+            <img class="foto" src="assets/portacelular-doblado.jpg" alt="Llavero portacelular doblado">
+            <img class="foto" src="assets/portacelular-abierto.jpg" alt="Llavero portacelular abierto">
+            <img class="foto" src="assets/portacelular-rosa-amarillo.jpg" alt="Llaveros portacelular en rosa y amarillo">
+          </div>
+          <button class="galeria-flecha galeria-ant" type="button" aria-label="Foto anterior"></button>
+          <button class="galeria-flecha galeria-sig" type="button" aria-label="Foto siguiente"></button>
+          <div class="galeria-puntos">
+            <button type="button" aria-label="Foto 1"></button>
+            <button type="button" aria-label="Foto 2"></button>
+            <button type="button" aria-label="Foto 3"></button>
+            <button type="button" aria-label="Foto 4"></button>
+          </div>
+        </div>
         <div class="tarjeta-cuerpo">
           <p class="insignia">PRODUCTO PERSONALIZADO</p>
           <h3>Llavero portacelular</h3>
@@ -393,7 +459,8 @@
             <li>Se dobla y cabe en el bolsillo</li>
             <li>Con arillo de llavero</li>
           </ul>
-          <div class="precio">desde $35 MXN c/u</div>
+          <div class="precio">desde $35 MXN c/u*</div>
+          <p class="nota-mayoreo">*Mayoreo a partir de 10 piezas</p>
           <div class="cantidad-total">
           <div class="cantidad">
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
@@ -409,7 +476,16 @@
       </article>
 
       <article class="tarjeta" data-categoria="figuras" data-base="190" data-tipo="estandar" data-producto="Mario combo">
-        <img class="foto" src="assets/mario.jpg" alt="Gorra de Mario y honguito en impresión 3D">
+        <div class="tarjeta-foto galeria">
+          <div class="galeria-pista">
+            <img class="foto" src="assets/mario.jpg" alt="Gorra de Mario y honguito en impresión 3D">
+          </div>
+          <button class="galeria-flecha galeria-ant" type="button" aria-label="Foto anterior"></button>
+          <button class="galeria-flecha galeria-sig" type="button" aria-label="Foto siguiente"></button>
+          <div class="galeria-puntos">
+            <button type="button" aria-label="Foto 1"></button>
+          </div>
+        </div>
         <div class="tarjeta-cuerpo">
           <p class="insignia">COLECCIÓN</p>
           <h3>Mario combo</h3>
@@ -419,7 +495,8 @@
             <li>Honguito coleccionable</li>
             <li>Figuras en multicolor</li>
           </ul>
-          <div class="precio">$190 MXN combo<small>Gorra $160 · Honguito $70</small></div>
+          <div class="precio">$190 MXN combo*<small>Gorra $160 · Honguito $70</small></div>
+          <p class="nota-mayoreo">*Mayoreo a partir de 10 piezas</p>
           <div class="cantidad-total">
           <div class="cantidad">
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar un combo">−</button>
@@ -435,7 +512,16 @@
       </article>
 
       <article class="tarjeta" data-categoria="figuras" data-base="60" data-tipo="varita" data-producto="Varita de Saúco">
-        <img class="foto" src="assets/varita.jpg" alt="Varita de Saúco en impresión 3D">
+        <div class="tarjeta-foto galeria">
+          <div class="galeria-pista">
+            <img class="foto" src="assets/varita.jpg" alt="Varita de Saúco en impresión 3D">
+          </div>
+          <button class="galeria-flecha galeria-ant" type="button" aria-label="Foto anterior"></button>
+          <button class="galeria-flecha galeria-sig" type="button" aria-label="Foto siguiente"></button>
+          <div class="galeria-puntos">
+            <button type="button" aria-label="Foto 1"></button>
+          </div>
+        </div>
         <div class="tarjeta-cuerpo">
           <p class="insignia">COLECCIÓN</p>
           <h3>Varita de Saúco</h3>
@@ -445,7 +531,8 @@
             <li>También de otros personajes</li>
             <li>Con base de las Reliquias de la Muerte</li>
           </ul>
-          <div class="precio">$60 - $150 MXN</div>
+          <div class="precio">$60 - $150 MXN*</div>
+          <p class="nota-mayoreo">*Mayoreo a partir de 10 piezas</p>
           <div class="cantidad-total">
           <div class="cantidad">
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
@@ -461,7 +548,16 @@
       </article>
 
       <article class="tarjeta" data-categoria="accesorios" data-base="80" data-tipo="estandar" data-producto="Porta monedas para carro">
-        <img class="foto" src="assets/porta-monedas.jpg" alt="Porta monedas para carro en impresión 3D">
+        <div class="tarjeta-foto galeria">
+          <div class="galeria-pista">
+            <img class="foto" src="assets/porta-monedas.jpg" alt="Porta monedas para carro en impresión 3D">
+          </div>
+          <button class="galeria-flecha galeria-ant" type="button" aria-label="Foto anterior"></button>
+          <button class="galeria-flecha galeria-sig" type="button" aria-label="Foto siguiente"></button>
+          <div class="galeria-puntos">
+            <button type="button" aria-label="Foto 1"></button>
+          </div>
+        </div>
         <div class="tarjeta-cuerpo">
           <p class="insignia">PARA TU CARRO</p>
           <h3>Porta monedas para carro</h3>
@@ -471,7 +567,8 @@
             <li>Marcas de denominaciones</li>
             <li>Organiza tus monedas</li>
           </ul>
-          <div class="precio">$80 MXN c/u</div>
+          <div class="precio">$80 MXN c/u*</div>
+          <p class="nota-mayoreo">*Mayoreo a partir de 10 piezas</p>
           <div class="cantidad-total">
           <div class="cantidad">
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
@@ -487,7 +584,20 @@
       </article>
 
       <article class="tarjeta" data-categoria="accesorios" data-base="80" data-tipo="estandar" data-producto="Bases para mandos de consola">
-        <img class="foto" src="assets/bases-mandos.jpg" alt="Bases para mandos de consola con araña de Spider-Man">
+        <div class="tarjeta-foto galeria">
+          <div class="galeria-pista">
+            <img class="foto" src="assets/bases-mandos.jpg" alt="Bases para mandos de consola con araña de Spider-Man">
+            <img class="foto" src="assets/bases-mandos-2.jpg" alt="Base roja para mando con araña negra de Spider-Man">
+            <img class="foto" src="assets/bases-mandos-3.jpg" alt="Base roja para mando de perfil">
+          </div>
+          <button class="galeria-flecha galeria-ant" type="button" aria-label="Foto anterior"></button>
+          <button class="galeria-flecha galeria-sig" type="button" aria-label="Foto siguiente"></button>
+          <div class="galeria-puntos">
+            <button type="button" aria-label="Foto 1"></button>
+            <button type="button" aria-label="Foto 2"></button>
+            <button type="button" aria-label="Foto 3"></button>
+          </div>
+        </div>
         <div class="tarjeta-cuerpo">
           <p class="insignia">PARA GAMERS</p>
           <h3>Bases para mandos de consola</h3>
@@ -497,7 +607,8 @@
             <li>Con araña de Spider-Man</li>
             <li>En rojo o en negro</li>
           </ul>
-          <div class="precio">$80 MXN c/u</div>
+          <div class="precio">$80 MXN c/u*</div>
+          <p class="nota-mayoreo">*Mayoreo a partir de 10 piezas</p>
           <div class="cantidad-total">
           <div class="cantidad">
             <button type="button" class="paso" data-accion="menos" aria-label="Quitar una pieza">−</button>
@@ -766,25 +877,37 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 
-// ---------- Galería de la esfera ----------
-(function () {
-  var galeria = document.getElementById('galeria-esfera');
-  if (!galeria) return;
+// ---------- Galerías de las tarjetas ----------
+document.querySelectorAll('.galeria').forEach(function (galeria) {
   var pista = galeria.querySelector('.galeria-pista');
+  if (!pista) return;
   var fotos = pista.children.length;
   var puntos = galeria.querySelectorAll('.galeria-puntos button');
   var interruptor = galeria.querySelector('.galeria-interruptor');
+  if (fotos <= 1) { galeria.classList.add('solo'); return; }
   var actual = 0;
   function ir(n) {
     actual = (n + fotos) % fotos;
     pista.style.transform = 'translateX(-' + (actual * 100) + '%)';
     puntos.forEach(function (p, i) { p.classList.toggle('activo', i === actual); });
-    interruptor.textContent = actual === 1 ? 'Ver encendida' : 'Ver apagada';
+    if (interruptor) interruptor.textContent = actual === 1 ? 'Ver encendida' : 'Ver apagada';
   }
-  interruptor.addEventListener('click', function () { ir(actual === 1 ? 0 : 1); });
   puntos.forEach(function (p, i) { p.addEventListener('click', function () { ir(i); }); });
+  var ant = galeria.querySelector('.galeria-ant');
+  var sig = galeria.querySelector('.galeria-sig');
+  if (ant) ant.addEventListener('click', function () { ir(actual - 1); });
+  if (sig) sig.addEventListener('click', function () { ir(actual + 1); });
+  if (interruptor) interruptor.addEventListener('click', function () { ir(actual === 1 ? 0 : 1); });
+  var x0 = null;
+  pista.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  pista.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) ir(actual + (dx < 0 ? 1 : -1));
+    x0 = null;
+  }, { passive: true });
   ir(0);
-})();
+});
 
 // ---------- Menú móvil ----------
 (function () {
