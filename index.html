@@ -168,6 +168,48 @@
   .nuevo-sig{right:8px;}
   .nuevo-sig::before{transform:rotate(-45deg);margin-right:4px;}
   @media (max-width:720px){ .nuevo-flecha{display:none;} }
+  /* Reseñas */
+  #resenas{background:#eaf0ff;padding-bottom:34px;}
+  .resenas-fb{font-size:15px;color:#333;margin:0 0 16px;}
+  .resenas-contenedor{position:relative;}
+  .resenas-carrusel{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;-webkit-overflow-scrolling:touch;}
+  .resena{flex:0 0 320px;max-width:320px;scroll-snap-align:start;background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.08);}
+  .resena-estrellas{display:flex;gap:3px;margin-bottom:10px;}
+  .estrella{width:20px;height:20px;background:#f7b500;clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);}
+  .estrella.vacia{background:#d8d8d8;}
+  .resena-comentario{margin:0 0 14px;font-size:15px;color:#333;}
+  .resena-persona{display:flex;align-items:center;gap:10px;}
+  .resena-inicial{width:38px;height:38px;border-radius:50%;background:var(--azul);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex:0 0 38px;}
+  .resena-nombre{font-weight:700;font-size:15px;color:var(--negro);}
+  .resena-vacio{flex:0 0 320px;max-width:320px;scroll-snap-align:start;background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.08);color:#555;font-size:15px;}
+  .resena-flecha{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:2;display:flex;align-items:center;justify-content:center;}
+  .resena-flecha::before{content:"";width:11px;height:11px;border:solid var(--azul);border-width:0 3px 3px 0;}
+  .resena-ant{left:8px;}
+  .resena-ant::before{transform:rotate(135deg);margin-left:4px;}
+  .resena-sig{right:8px;}
+  .resena-sig::before{transform:rotate(-45deg);margin-right:4px;}
+  @media (max-width:720px){ .resena-flecha{display:none;} }
+  .btn-resena{display:inline-block;background:var(--azul-brillante);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:13px 26px;border-radius:999px;border:0;cursor:pointer;margin-top:6px;}
+  .btn-resena:hover{background:var(--azul);}
+  /* Modal reseña */
+  .modal-fondo{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px;}
+  .modal-fondo[hidden]{display:none;}
+  .modal{background:#fff;border-radius:16px;padding:24px;width:100%;max-width:440px;box-shadow:0 10px 40px rgba(0,0,0,.3);max-height:90vh;overflow-y:auto;}
+  .modal h3{margin:0 0 4px;font-size:22px;color:var(--azul);}
+  .modal-nota{font-size:14px;color:#555;margin:0 0 16px;}
+  .selector-estrellas{display:flex;gap:6px;margin-bottom:16px;}
+  .selector-estrellas button{border:0;background:transparent;padding:2px;cursor:pointer;}
+  .selector-estrellas .estrella{width:30px;height:30px;}
+  .modal label{display:block;font-weight:700;font-size:15px;margin-bottom:14px;}
+  .modal input[type="text"],.modal textarea{width:100%;box-sizing:border-box;border:2px solid #d9e2ff;border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;margin-top:6px;}
+  .modal input[type="text"]:focus,.modal textarea:focus{outline:none;border-color:var(--azul-brillante);}
+  .modal-error{color:#c00;font-size:14px;margin:0 0 12px;}
+  .modal-acciones{display:flex;gap:10px;flex-wrap:wrap;}
+  .btn-modal-enviar{background:var(--verde-wa);color:#fff;font-weight:800;font-size:16px;padding:12px 20px;border-radius:999px;border:0;cursor:pointer;}
+  .btn-modal-enviar:hover{background:var(--verde-wa-oscuro);}
+  .btn-modal-cerrar{background:#fff;color:var(--azul);font-weight:700;font-size:15px;padding:12px 18px;border-radius:999px;border:2px solid var(--azul);cursor:pointer;}
+  .modal-gracias{color:#137333;font-weight:700;font-size:15px;margin:12px 0 0;}
+
   .menu-boton{display:none;background:transparent;border:0;cursor:pointer;padding:8px;margin-left:auto;}
   .menu-boton span{display:block;width:24px;height:2.5px;background:#fff;position:relative;border-radius:2px;}
   .menu-boton span::before,.menu-boton span::after{content:"";position:absolute;left:0;width:24px;height:2.5px;background:#fff;border-radius:2px;}
@@ -802,6 +844,20 @@
   </div>
 </section>
 
+<section id="resenas">
+  <div class="contenedor">
+    <h2>Reseñas</h2>
+    <p class="subtitulo">Lo que dicen nuestros clientes</p>
+    <p class="resenas-fb">Recomendado por el 100% en <a href="https://facebook.com/G3rryCr3ativ3" target="_blank" rel="noopener">Facebook</a></p>
+    <div class="resenas-contenedor">
+      <div class="resenas-carrusel" id="resenas-carrusel"></div>
+      <button class="resena-flecha resena-ant" type="button" aria-label="Ver anteriores"></button>
+      <button class="resena-flecha resena-sig" type="button" aria-label="Ver siguientes"></button>
+    </div>
+    <button class="btn-resena" id="btn-dejar-resena" type="button">Deja tu reseña</button>
+  </div>
+</section>
+
 <footer id="contacto">
   <div class="pie-in">
     <img src="assets/logo-nombre-azul.png" alt="Gerry Creative">
@@ -1085,6 +1141,126 @@ document.querySelectorAll('.galeria').forEach(function (galeria) {
     a.addEventListener('click', function () { nav.classList.remove('abierto'); });
   });
 })();
+
+// ---------- Reseñas (solo las aprobadas por Gerry se muestran) ----------
+// Para agregar una reseña aprobada, añade un objeto {estrellas:5, nombre:"...", comentario:"..."}.
+// Para quitar una, borra su objeto de la lista.
+var RESENAS_APROBADAS = [];
+(function () {
+  var carrusel = document.getElementById('resenas-carrusel');
+  if (!carrusel) return;
+  function estrellasHTML(n) {
+    var s = '';
+    for (var i = 1; i <= 5; i++) {
+      s += '<span class="estrella' + (i <= n ? '' : ' vacia') + '"></span>';
+    }
+    return '<div class="resena-estrellas">' + s + '</div>';
+  }
+  function inicial(nombre) {
+    return (nombre || '?').trim().charAt(0).toUpperCase();
+  }
+  function escapar(t) {
+    return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  if (RESENAS_APROBADAS.length === 0) {
+    carrusel.innerHTML = '<div class="resena-vacio">Aún no hay reseñas publicadas. ¡Sé la primera persona en contarnos tu experiencia!</div>';
+  } else {
+    RESENAS_APROBADAS.forEach(function (r) {
+      var tarjeta = document.createElement('div');
+      tarjeta.className = 'resena';
+      tarjeta.innerHTML = estrellasHTML(r.estrellas) +
+        '<p class="resena-comentario">' + escapar(r.comentario) + '</p>' +
+        '<div class="resena-persona"><span class="resena-inicial">' + escapar(inicial(r.nombre)) + '</span><span class="resena-nombre">' + escapar(r.nombre) + '</span></div>';
+      carrusel.appendChild(tarjeta);
+    });
+  }
+  var ant = document.querySelector('.resena-ant');
+  var sig = document.querySelector('.resena-sig');
+  var paso = 340;
+  if (ant) ant.addEventListener('click', function () { carrusel.scrollBy({ left: -paso, behavior: 'smooth' }); });
+  if (sig) sig.addEventListener('click', function () { carrusel.scrollBy({ left: paso, behavior: 'smooth' }); });
+
+  // Modal para dejar reseña
+  var modal = document.getElementById('modal-resena');
+  var btnAbrir = document.getElementById('btn-dejar-resena');
+  var btnCerrar = document.getElementById('btn-cerrar-resena');
+  var btnEnviar = document.getElementById('btn-enviar-resena');
+  var selector = document.getElementById('selector-estrellas');
+  var inputNombre = document.getElementById('resena-nombre');
+  var inputComentario = document.getElementById('resena-comentario');
+  var errorEl = document.getElementById('resena-error');
+  var graciasEl = document.getElementById('resena-gracias');
+  var calificacion = 5;
+  function pintarSelector() {
+    selector.querySelectorAll('button').forEach(function (b) {
+      var v = parseInt(b.getAttribute('data-valor'), 10);
+      b.querySelector('.estrella').classList.toggle('vacia', v > calificacion);
+    });
+  }
+  function abrir() {
+    modal.hidden = false;
+    errorEl.hidden = true;
+    graciasEl.hidden = true;
+    pintarSelector();
+  }
+  function cerrar() { modal.hidden = true; }
+  if (btnAbrir) btnAbrir.addEventListener('click', abrir);
+  if (btnCerrar) btnCerrar.addEventListener('click', cerrar);
+  modal.addEventListener('click', function (e) { if (e.target === modal) cerrar(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) cerrar(); });
+  selector.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      calificacion = parseInt(b.getAttribute('data-valor'), 10);
+      pintarSelector();
+    });
+  });
+  pintarSelector();
+  if (btnEnviar) btnEnviar.addEventListener('click', function () {
+    var nombre = inputNombre.value.trim();
+    var comentario = inputComentario.value.trim();
+    if (!nombre || !comentario) { errorEl.hidden = false; return; }
+    errorEl.hidden = true;
+    var texto = 'Hola, quiero dejar una reseña para Gerry Creative:
+
+Calificación: ' + calificacion + '/5 estrellas
+Nombre: ' + nombre + '
+Comentario: ' + comentario + '
+
+Entiendo que mi reseña se publicará solo si es aprobada.';
+    window.open('https://wa.me/525628082409?text=' + encodeURIComponent(texto), '_blank');
+    graciasEl.hidden = false;
+    inputNombre.value = '';
+    inputComentario.value = '';
+    calificacion = 5;
+    pintarSelector();
+  });
+})();
 </script>
+<div class="modal-fondo" id="modal-resena" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-resena-titulo">
+    <h3 id="modal-resena-titulo">Deja tu reseña</h3>
+    <p class="modal-nota">Tu reseña se envía para revisión y la publicamos una vez aprobada.</p>
+    <div class="selector-estrellas" id="selector-estrellas">
+      <button type="button" data-valor="1" aria-label="1 estrella"><span class="estrella"></span></button>
+      <button type="button" data-valor="2" aria-label="2 estrellas"><span class="estrella"></span></button>
+      <button type="button" data-valor="3" aria-label="3 estrellas"><span class="estrella"></span></button>
+      <button type="button" data-valor="4" aria-label="4 estrellas"><span class="estrella"></span></button>
+      <button type="button" data-valor="5" aria-label="5 estrellas"><span class="estrella"></span></button>
+    </div>
+    <label>Tu nombre
+      <input type="text" id="resena-nombre" maxlength="60" placeholder="Ej. María G.">
+    </label>
+    <label>Tu comentario
+      <textarea id="resena-comentario" rows="4" maxlength="500" placeholder="Cuéntanos tu experiencia..."></textarea>
+    </label>
+    <p class="modal-error" id="resena-error" hidden>Escribe tu nombre y tu comentario para enviar tu reseña.</p>
+    <div class="modal-acciones">
+      <button type="button" class="btn-modal-enviar" id="btn-enviar-resena">Enviar por WhatsApp</button>
+      <button type="button" class="btn-modal-cerrar" id="btn-cerrar-resena">Cerrar</button>
+    </div>
+    <p class="modal-gracias" id="resena-gracias" hidden>¡Gracias! Tu reseña fue enviada para revisión.</p>
+  </div>
+</div>
+
 </body>
 </html>
