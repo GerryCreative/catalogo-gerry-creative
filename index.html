@@ -1168,7 +1168,9 @@ document.querySelectorAll('.galeria').forEach(function (galeria) {
 // Para agregar una reseña aprobada, añade un objeto {estrellas:5, nombre:"...", comentario:"...", foto:"assets/resena-nombre.jpg"}.
 // La foto es opcional; si la tiene, la reseña sale completa con la foto arriba, adaptada al tamaño de la tarjeta.
 // Para quitar una, borra su objeto de la lista.
-var RESENAS_APROBADAS = [];
+var RESENAS_APROBADAS = [
+  {estrellas:5, nombre:"Geraldine", comentario:"Me encantó la varita de Sirius Black, se ve súper detallada y la base de las Reliquias de la Muerte la hace lucir increíble. Ideal para fans de Harry Potter, la recomiendo mucho.🥰😍", foto:"assets/resena-geraldine.jpg"}
+];
 (function () {
   var carrusel = document.getElementById('resenas-carrusel');
   if (!carrusel) return;
