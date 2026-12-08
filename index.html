@@ -1220,13 +1220,7 @@ var RESENAS_APROBADAS = [];
     var comentario = inputComentario.value.trim();
     if (!nombre || !comentario) { errorEl.hidden = false; return; }
     errorEl.hidden = true;
-    var texto = 'Hola, quiero dejar una reseña para Gerry Creative:
-
-Calificación: ' + calificacion + '/5 estrellas
-Nombre: ' + nombre + '
-Comentario: ' + comentario + '
-
-Entiendo que mi reseña se publicará solo si es aprobada.';
+    var texto = 'Hola, quiero dejar una reseña para Gerry Creative:\n\nCalificación: ' + calificacion + '/5 estrellas\nNombre: ' + nombre + '\nComentario: ' + comentario + '\n\nEntiendo que mi reseña se publicará solo si es aprobada.';
     window.open('https://wa.me/525628082409?text=' + encodeURIComponent(texto), '_blank');
     graciasEl.hidden = false;
     inputNombre.value = '';
