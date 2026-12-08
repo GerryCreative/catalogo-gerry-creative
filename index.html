@@ -37,12 +37,16 @@
   header nav{margin-left:auto;display:flex;gap:18px;align-items:center;}
   header nav a{color:var(--blanco);text-decoration:none;font-weight:600;font-size:15px;}
   header nav a:hover{text-decoration:underline;}
+  header .buscador{flex:1;max-width:420px;min-width:0;margin:0;}
+  header .buscador input{padding:10px 40px 10px 40px;font-size:15px;}
   @media (max-width:720px){
     header nav{display:none;position:absolute;top:100%;right:0;background:var(--azul);flex-direction:column;align-items:flex-start;padding:8px 0;border-radius:0 0 0 14px;box-shadow:0 8px 20px rgba(0,0,0,.3);min-width:200px;}
     header nav.abierto{display:flex;}
     header nav a{display:block;padding:10px 20px;width:100%;}
     .menu-boton{display:block;}
-    .header-in{position:relative;}
+    .header-in{position:relative;padding:8px 12px;gap:10px;}
+    .header-in img{height:34px;}
+    header .buscador{max-width:none;}
   }
 
   /* Banner */
@@ -164,7 +168,11 @@
   .nuevo-sig{right:8px;}
   .nuevo-sig::before{transform:rotate(-45deg);margin-right:4px;}
   @media (max-width:720px){ .nuevo-flecha{display:none;} }
-  .menu-boton{display:none;background:transparent;border:0;color:#fff;font-size:26px;cursor:pointer;padding:6px;margin-left:auto;}
+  .menu-boton{display:none;background:transparent;border:0;cursor:pointer;padding:8px;margin-left:auto;}
+  .menu-boton span{display:block;width:24px;height:2.5px;background:#fff;position:relative;border-radius:2px;}
+  .menu-boton span::before,.menu-boton span::after{content:"";position:absolute;left:0;width:24px;height:2.5px;background:#fff;border-radius:2px;}
+  .menu-boton span::before{top:-7px;}
+  .menu-boton span::after{top:7px;}
 
   /* Mayoreo */
   .mayoreo{background:var(--azul);color:#fff;border-radius:18px;padding:28px;margin-top:10px;}
@@ -216,13 +224,18 @@
 <header>
   <div class="header-in">
     <img src="assets/logo-nombre-blanco.png" alt="Gerry Creative">
+    <div class="buscador">
+      <span class="buscador-lupa" aria-hidden="true"></span>
+      <input type="search" id="buscador-input" placeholder="Buscar en el catálogo... (ej. portacelular, maestra, llavero)" aria-label="Buscar en el catálogo">
+      <button class="buscador-limpiar" id="buscador-limpiar" type="button" aria-label="Limpiar búsqueda" hidden></button>
+    </div>
     <nav>
       <a href="#catalogo">Catálogo</a>
       <a href="#mayoreo">Mayoreo</a>
       <a href="#como-pedir">Cómo pedir</a>
       <a href="#contacto">Contacto</a>
     </nav>
-    <button class="menu-boton" type="button" aria-label="Abrir menú">☰</button>
+    <button class="menu-boton" type="button" aria-label="Abrir menú"><span></span></button>
   </div>
 </header>
 
@@ -274,11 +287,6 @@
     <h2>Catálogo</h2>
     <p class="subtitulo">Elige tu producto, pon la cantidad y mira tu total estimado al momento.</p>
     <p class="nota-precotizacion"><strong>Precotización:</strong> los costos pueden variar según el diseño, tamaño y colores. El total que ves aquí es un estimado; te confirmamos el precio final por WhatsApp.</p>
-    <div class="buscador">
-      <span class="buscador-lupa" aria-hidden="true"></span>
-      <input type="search" id="buscador-input" placeholder="Buscar en el catálogo... (ej. portacelular, maestra, llavero)" aria-label="Buscar en el catálogo">
-      <button class="buscador-limpiar" id="buscador-limpiar" type="button" aria-label="Limpiar búsqueda" hidden></button>
-    </div>
     <div class="filtros">
       <button type="button" class="activo" data-filtro="todos">Todos</button>
       <button type="button" data-filtro="esferas">Esferas</button>
