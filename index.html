@@ -818,6 +818,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     tarjetas.slice(0, 5).forEach(function (t) {
       var clon = t.cloneNode(true);
+      clon.classList.remove('reveal');
+      clon.querySelectorAll('.reveal').forEach(function (el) { el.classList.remove('reveal'); });
       clon.querySelectorAll('[id]').forEach(function (el) { el.setAttribute('id', el.getAttribute('id') + '-nuevo'); });
       contenedor.appendChild(clon);
     });
