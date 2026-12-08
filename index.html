@@ -855,7 +855,7 @@
       <button class="resena-flecha resena-ant" type="button" aria-label="Ver anteriores"></button>
       <button class="resena-flecha resena-sig" type="button" aria-label="Ver siguientes"></button>
     </div>
-    <button class="btn-resena" id="btn-dejar-resena" type="button">Deja tu reseña</button>
+    <a class="btn-resena" href="https://docs.google.com/forms/d/e/1FAIpQLSce0jH2yO80b1GIdwixjT_X1z7HK6BMo2dBNXSpsRSEqwdLPw/viewform" target="_blank" rel="noopener">Deja tu reseña</a>
   </div>
 </section>
 
@@ -878,32 +878,6 @@
   <div class="flotante-globo">¡Escríbenos por WhatsApp!</div>
   <img class="flotante-kaly" src="assets/kaly-boton.jpg" alt="Kaly">
   <a class="flotante" href="https://wa.me/525628082409?text=Hola%2C%20quisiera%20informaci%C3%B3n%20del%20cat%C3%A1logo%20de%20Gerry%20Creative.">Chatear por WhatsApp</a>
-</div>
-
-<div class="modal-fondo" id="modal-resena" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-resena-titulo">
-    <h3 id="modal-resena-titulo">Deja tu reseña</h3>
-    <p class="modal-nota">Tu reseña se envía para revisión.</p>
-    <div class="selector-estrellas" id="selector-estrellas">
-      <button type="button" data-valor="1" aria-label="1 estrella"><span class="estrella"></span></button>
-      <button type="button" data-valor="2" aria-label="2 estrellas"><span class="estrella"></span></button>
-      <button type="button" data-valor="3" aria-label="3 estrellas"><span class="estrella"></span></button>
-      <button type="button" data-valor="4" aria-label="4 estrellas"><span class="estrella"></span></button>
-      <button type="button" data-valor="5" aria-label="5 estrellas"><span class="estrella"></span></button>
-    </div>
-    <label>Tu nombre
-      <input type="text" id="resena-nombre" maxlength="60" placeholder="Ej. María G.">
-    </label>
-    <label>Tu comentario
-      <textarea id="resena-comentario" rows="4" maxlength="500" placeholder="Cuéntanos tu experiencia..."></textarea>
-    </label>
-    <p class="modal-error" id="resena-error" hidden>Escribe tu nombre y tu comentario para enviar tu reseña.</p>
-    <div class="modal-acciones">
-      <button type="button" class="btn-modal-enviar" id="btn-enviar-resena">Enviar por WhatsApp</button>
-      <button type="button" class="btn-modal-cerrar" id="btn-cerrar-resena">Cerrar</button>
-    </div>
-    <p class="modal-gracias" id="resena-gracias" hidden>¡Gracias! Tu reseña fue enviada para revisión.</p>
-  </div>
 </div>
 
 <script>
@@ -1230,54 +1204,6 @@ var RESENAS_APROBADAS = [];
   if (ant) ant.addEventListener('click', function () { carrusel.scrollBy({ left: -paso, behavior: 'smooth' }); });
   if (sig) sig.addEventListener('click', function () { carrusel.scrollBy({ left: paso, behavior: 'smooth' }); });
 
-  // Modal para dejar reseña
-  var modal = document.getElementById('modal-resena');
-  var btnAbrir = document.getElementById('btn-dejar-resena');
-  var btnCerrar = document.getElementById('btn-cerrar-resena');
-  var btnEnviar = document.getElementById('btn-enviar-resena');
-  var selector = document.getElementById('selector-estrellas');
-  var inputNombre = document.getElementById('resena-nombre');
-  var inputComentario = document.getElementById('resena-comentario');
-  var errorEl = document.getElementById('resena-error');
-  var graciasEl = document.getElementById('resena-gracias');
-  var calificacion = 5;
-  function pintarSelector() {
-    selector.querySelectorAll('button').forEach(function (b) {
-      var v = parseInt(b.getAttribute('data-valor'), 10);
-      b.querySelector('.estrella').classList.toggle('vacia', v > calificacion);
-    });
-  }
-  function abrir() {
-    modal.hidden = false;
-    errorEl.hidden = true;
-    graciasEl.hidden = true;
-    pintarSelector();
-  }
-  function cerrar() { modal.hidden = true; }
-  if (btnAbrir) btnAbrir.addEventListener('click', abrir);
-  if (btnCerrar) btnCerrar.addEventListener('click', cerrar);
-  modal.addEventListener('click', function (e) { if (e.target === modal) cerrar(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) cerrar(); });
-  selector.querySelectorAll('button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      calificacion = parseInt(b.getAttribute('data-valor'), 10);
-      pintarSelector();
-    });
-  });
-  pintarSelector();
-  if (btnEnviar) btnEnviar.addEventListener('click', function () {
-    var nombre = inputNombre.value.trim();
-    var comentario = inputComentario.value.trim();
-    if (!nombre || !comentario) { errorEl.hidden = false; return; }
-    errorEl.hidden = true;
-    var texto = 'Hola, quiero dejar una reseña para Gerry Creative:\n\nCalificación: ' + calificacion + '/5 estrellas\nNombre: ' + nombre + '\nComentario: ' + comentario + '\n\nEntiendo que mi reseña se publicará solo si es aprobada.';
-    window.open('https://wa.me/525628082409?text=' + encodeURIComponent(texto), '_blank');
-    graciasEl.hidden = false;
-    inputNombre.value = '';
-    inputComentario.value = '';
-    calificacion = 5;
-    pintarSelector();
-  });
 })();
 </script>
 </body>
