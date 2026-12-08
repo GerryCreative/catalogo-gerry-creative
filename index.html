@@ -879,6 +879,32 @@
   <a class="flotante" href="https://wa.me/525628082409?text=Hola%2C%20quisiera%20informaci%C3%B3n%20del%20cat%C3%A1logo%20de%20Gerry%20Creative.">Chatear por WhatsApp</a>
 </div>
 
+<div class="modal-fondo" id="modal-resena" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-resena-titulo">
+    <h3 id="modal-resena-titulo">Deja tu reseña</h3>
+    <p class="modal-nota">Tu reseña se envía para revisión y la publicamos una vez aprobada.</p>
+    <div class="selector-estrellas" id="selector-estrellas">
+      <button type="button" data-valor="1" aria-label="1 estrella"><span class="estrella"></span></button>
+      <button type="button" data-valor="2" aria-label="2 estrellas"><span class="estrella"></span></button>
+      <button type="button" data-valor="3" aria-label="3 estrellas"><span class="estrella"></span></button>
+      <button type="button" data-valor="4" aria-label="4 estrellas"><span class="estrella"></span></button>
+      <button type="button" data-valor="5" aria-label="5 estrellas"><span class="estrella"></span></button>
+    </div>
+    <label>Tu nombre
+      <input type="text" id="resena-nombre" maxlength="60" placeholder="Ej. María G.">
+    </label>
+    <label>Tu comentario
+      <textarea id="resena-comentario" rows="4" maxlength="500" placeholder="Cuéntanos tu experiencia..."></textarea>
+    </label>
+    <p class="modal-error" id="resena-error" hidden>Escribe tu nombre y tu comentario para enviar tu reseña.</p>
+    <div class="modal-acciones">
+      <button type="button" class="btn-modal-enviar" id="btn-enviar-resena">Enviar por WhatsApp</button>
+      <button type="button" class="btn-modal-cerrar" id="btn-cerrar-resena">Cerrar</button>
+    </div>
+    <p class="modal-gracias" id="resena-gracias" hidden>¡Gracias! Tu reseña fue enviada para revisión.</p>
+  </div>
+</div>
+
 <script>
 // ---------- Precotización: funciones puras (tabla interna de mayoreo) ----------
 function factorMayoreo(cantidad) {
@@ -1097,35 +1123,56 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 
 // ---------- Galerías de las tarjetas ----------
-document.querySelectorAll('.galeria').forEach(function (galeria) {
+// Galerias de las tarjetas (delegacion: funciona en originales y en copias de "Lo nuevo")
+function galeriaIr(galeria, n) {
   var pista = galeria.querySelector('.galeria-pista');
   if (!pista) return;
   var fotos = pista.children.length;
+  if (fotos <= 1) return;
+  var actual = parseInt(galeria.getAttribute('data-actual') || '0', 10);
+  actual = (n + fotos) % fotos;
+  galeria.setAttribute('data-actual', String(actual));
+  pista.style.transform = 'translateX(-' + (actual * 100) + '%)';
   var puntos = galeria.querySelectorAll('.galeria-puntos button');
+  puntos.forEach(function (pt, i) { pt.classList.toggle('activo', i === actual); });
   var interruptor = galeria.querySelector('.galeria-interruptor');
-  if (fotos <= 1) { galeria.classList.add('solo'); return; }
-  var actual = 0;
-  function ir(n) {
-    actual = (n + fotos) % fotos;
-    pista.style.transform = 'translateX(-' + (actual * 100) + '%)';
-    puntos.forEach(function (p, i) { p.classList.toggle('activo', i === actual); });
-    if (interruptor) interruptor.textContent = actual === 1 ? 'Ver encendida' : 'Ver apagada';
+  if (interruptor) interruptor.textContent = actual === 1 ? 'Ver encendida' : 'Ver apagada';
+}
+function galeriaActual(galeria) {
+  return parseInt(galeria.getAttribute('data-actual') || '0', 10);
+}
+document.querySelectorAll('.galeria').forEach(function (galeria) {
+  var pista = galeria.querySelector('.galeria-pista');
+  if (!pista) return;
+  if (pista.children.length <= 1) { galeria.classList.add('solo'); return; }
+  galeria.setAttribute('data-actual', '0');
+  galeriaIr(galeria, 0);
+});
+document.addEventListener('click', function (e) {
+  var btn = e.target.closest ? e.target.closest('button') : null;
+  if (!btn) return;
+  var galeria = btn.closest ? btn.closest('.galeria') : null;
+  if (!galeria) return;
+  if (btn.classList.contains('galeria-sig')) { galeriaIr(galeria, galeriaActual(galeria) + 1); }
+  else if (btn.classList.contains('galeria-ant')) { galeriaIr(galeria, galeriaActual(galeria) - 1); }
+  else if (btn.classList.contains('galeria-interruptor')) { galeriaIr(galeria, galeriaActual(galeria) === 1 ? 0 : 1); }
+  else {
+    var puntos = galeria.querySelectorAll('.galeria-puntos button');
+    var idx = Array.prototype.indexOf.call(puntos, btn);
+    if (idx >= 0) galeriaIr(galeria, idx);
   }
-  puntos.forEach(function (p, i) { p.addEventListener('click', function () { ir(i); }); });
-  var ant = galeria.querySelector('.galeria-ant');
-  var sig = galeria.querySelector('.galeria-sig');
-  if (ant) ant.addEventListener('click', function () { ir(actual - 1); });
-  if (sig) sig.addEventListener('click', function () { ir(actual + 1); });
-  if (interruptor) interruptor.addEventListener('click', function () { ir(actual === 1 ? 0 : 1); });
+});
+document.querySelectorAll('.galeria').forEach(function (galeria) {
+  var pista = galeria.querySelector('.galeria-pista');
+  if (!pista || pista.children.length <= 1) return;
   var x0 = null;
   pista.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
   pista.addEventListener('touchend', function (e) {
     if (x0 === null) return;
     var dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 40) ir(actual + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 40) galeriaIr(galeria, galeriaActual(galeria) + (dx < 0 ? 1 : -1));
     x0 = null;
   }, { passive: true });
-  ir(0);
 });
 
 // ---------- Menú móvil ----------
@@ -1230,31 +1277,5 @@ var RESENAS_APROBADAS = [];
   });
 })();
 </script>
-<div class="modal-fondo" id="modal-resena" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-resena-titulo">
-    <h3 id="modal-resena-titulo">Deja tu reseña</h3>
-    <p class="modal-nota">Tu reseña se envía para revisión y la publicamos una vez aprobada.</p>
-    <div class="selector-estrellas" id="selector-estrellas">
-      <button type="button" data-valor="1" aria-label="1 estrella"><span class="estrella"></span></button>
-      <button type="button" data-valor="2" aria-label="2 estrellas"><span class="estrella"></span></button>
-      <button type="button" data-valor="3" aria-label="3 estrellas"><span class="estrella"></span></button>
-      <button type="button" data-valor="4" aria-label="4 estrellas"><span class="estrella"></span></button>
-      <button type="button" data-valor="5" aria-label="5 estrellas"><span class="estrella"></span></button>
-    </div>
-    <label>Tu nombre
-      <input type="text" id="resena-nombre" maxlength="60" placeholder="Ej. María G.">
-    </label>
-    <label>Tu comentario
-      <textarea id="resena-comentario" rows="4" maxlength="500" placeholder="Cuéntanos tu experiencia..."></textarea>
-    </label>
-    <p class="modal-error" id="resena-error" hidden>Escribe tu nombre y tu comentario para enviar tu reseña.</p>
-    <div class="modal-acciones">
-      <button type="button" class="btn-modal-enviar" id="btn-enviar-resena">Enviar por WhatsApp</button>
-      <button type="button" class="btn-modal-cerrar" id="btn-cerrar-resena">Cerrar</button>
-    </div>
-    <p class="modal-gracias" id="resena-gracias" hidden>¡Gracias! Tu reseña fue enviada para revisión.</p>
-  </div>
-</div>
-
 </body>
 </html>
