@@ -139,6 +139,18 @@
   .galeria-sig::before{transform:rotate(-45deg);margin-right:4px;}
   .galeria.solo .galeria-puntos,.galeria.solo .galeria-flecha{display:none;}
   .nota-mayoreo{font-size:13px;color:var(--texto-gris);margin:6px 0 0;}
+  /* Lo nuevo */
+  #lo-nuevo{background:#eaf0ff;padding-bottom:34px;}
+  .nuevo-contenedor{position:relative;}
+  .nuevo-carrusel{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;-webkit-overflow-scrolling:touch;}
+  .nuevo-carrusel .tarjeta{flex:0 0 320px;max-width:320px;scroll-snap-align:start;}
+  .nuevo-flecha{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);z-index:2;display:flex;align-items:center;justify-content:center;}
+  .nuevo-flecha::before{content:"";width:11px;height:11px;border:solid var(--azul);border-width:0 3px 3px 0;}
+  .nuevo-ant{left:8px;}
+  .nuevo-ant::before{transform:rotate(135deg);margin-left:4px;}
+  .nuevo-sig{right:8px;}
+  .nuevo-sig::before{transform:rotate(-45deg);margin-right:4px;}
+  @media (max-width:720px){ .nuevo-flecha{display:none;} }
   .menu-boton{display:none;background:transparent;border:0;color:#fff;font-size:26px;cursor:pointer;padding:6px;margin-left:auto;}
 
   /* Mayoreo */
@@ -232,6 +244,18 @@
   </div>
 </section>
 
+<section id="lo-nuevo">
+  <div class="contenedor">
+    <h2>Lo nuevo</h2>
+    <p class="subtitulo">Lo último que llegó al catálogo.</p>
+    <div class="nuevo-contenedor">
+      <div class="nuevo-carrusel" id="nuevo-carrusel"></div>
+      <button class="nuevo-flecha nuevo-ant" type="button" aria-label="Ver anteriores"></button>
+      <button class="nuevo-flecha nuevo-sig" type="button" aria-label="Ver siguientes"></button>
+    </div>
+  </div>
+</section>
+
 <section id="catalogo">
   <div class="contenedor">
     <h2>Catálogo</h2>
@@ -246,7 +270,7 @@
     </div>
     <div class="grid">
 
-      <article class="tarjeta" data-categoria="esferas" data-base="70" data-tipo="estandar" data-producto="Esfera navideña con luz">
+      <article class="tarjeta" data-categoria="esferas" data-base="70" data-tipo="estandar" data-producto="Esfera navideña con luz" data-nuevo="1">
         <div class="tarjeta-foto galeria" id="galeria-esfera">
           <div class="galeria-pista">
             <img class="foto esfera" src="assets/esfera.jpg" alt="Esfera navideña con luz personalizada con foto">
@@ -289,7 +313,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="estandar" data-producto="Llaveros con logo">
+      <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="estandar" data-producto="Llaveros con logo" data-nuevo="2">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/llavero-logo.jpg" alt="Llavero con logo de negocio">
@@ -325,7 +349,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="estandar" data-producto="Llaveros con QR">
+      <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="estandar" data-producto="Llaveros con QR" data-nuevo="3">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/llavero-qr.jpg" alt="Llavero con código QR">
@@ -361,7 +385,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="llaveros" data-base="20" data-tipo="estandar" data-producto="Llaveros con forma personalizada">
+      <article class="tarjeta" data-categoria="llaveros" data-base="20" data-tipo="estandar" data-producto="Llaveros con forma personalizada" data-nuevo="4">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/llavero-forma.jpg" alt="Llaveros con forma personalizada">
@@ -397,7 +421,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="doomsday" data-producto="Llaveros Avengers: Doomsday">
+      <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="doomsday" data-producto="Llaveros Avengers: Doomsday" data-nuevo="5">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/doomsday.jpg" alt="Llaveros Avengers Doomsday">
@@ -433,7 +457,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="llaveros" data-base="35" data-tipo="estandar" data-producto="Llavero portacelular">
+      <article class="tarjeta" data-categoria="llaveros" data-base="35" data-tipo="estandar" data-producto="Llavero portacelular" data-nuevo="9">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/portacelular.jpg" alt="Llavero portacelular con el celular puesto">
@@ -475,7 +499,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="figuras" data-base="190" data-tipo="estandar" data-producto="Mario combo">
+      <article class="tarjeta" data-categoria="figuras" data-base="190" data-tipo="estandar" data-producto="Mario combo" data-nuevo="6">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/mario.jpg" alt="Gorra de Mario y honguito en impresión 3D">
@@ -511,7 +535,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="figuras" data-base="60" data-tipo="varita" data-producto="Varita de Saúco">
+      <article class="tarjeta" data-categoria="figuras" data-base="60" data-tipo="varita" data-producto="Varita de Saúco" data-nuevo="7">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/varita.jpg" alt="Varita de Saúco en impresión 3D">
@@ -547,7 +571,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="accesorios" data-base="80" data-tipo="estandar" data-producto="Porta monedas para carro">
+      <article class="tarjeta" data-categoria="accesorios" data-base="80" data-tipo="estandar" data-producto="Porta monedas para carro" data-nuevo="8">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/porta-monedas.jpg" alt="Porta monedas para carro en impresión 3D">
@@ -583,7 +607,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="accesorios" data-base="80" data-tipo="estandar" data-producto="Bases para mandos de consola">
+      <article class="tarjeta" data-categoria="accesorios" data-base="80" data-tipo="estandar" data-producto="Bases para mandos de consola" data-nuevo="10">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/bases-mandos.jpg" alt="Bases para mandos de consola con araña de Spider-Man">
@@ -783,6 +807,26 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   });
+
+  // Lo nuevo: clona las 5 tarjetas más recientes al carrusel (la tarjeta normal sigue en su lugar)
+  (function () {
+    var contenedor = document.getElementById('nuevo-carrusel');
+    if (!contenedor) return;
+    var tarjetas = Array.prototype.slice.call(document.querySelectorAll('.grid .tarjeta[data-base][data-nuevo]'));
+    tarjetas.sort(function (a, b) {
+      return parseInt(b.getAttribute('data-nuevo'), 10) - parseInt(a.getAttribute('data-nuevo'), 10);
+    });
+    tarjetas.slice(0, 5).forEach(function (t) {
+      var clon = t.cloneNode(true);
+      clon.querySelectorAll('[id]').forEach(function (el) { el.setAttribute('id', el.getAttribute('id') + '-nuevo'); });
+      contenedor.appendChild(clon);
+    });
+    var ant = document.querySelector('.nuevo-ant');
+    var sig = document.querySelector('.nuevo-sig');
+    var paso = 340;
+    if (ant) ant.addEventListener('click', function () { contenedor.scrollBy({ left: -paso, behavior: 'smooth' }); });
+    if (sig) sig.addEventListener('click', function () { contenedor.scrollBy({ left: paso, behavior: 'smooth' }); });
+  })();
 
   // Precotización por tarjeta
   document.querySelectorAll('.tarjeta[data-base]').forEach(function (tarjeta) {
