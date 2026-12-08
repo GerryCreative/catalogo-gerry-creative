@@ -139,6 +139,19 @@
   .galeria-sig::before{transform:rotate(-45deg);margin-right:4px;}
   .galeria.solo .galeria-puntos,.galeria.solo .galeria-flecha{display:none;}
   .nota-mayoreo{font-size:13px;color:var(--texto-gris);margin:6px 0 0;}
+  /* Buscador */
+  .buscador{position:relative;margin-bottom:16px;}
+  .buscador input{width:100%;padding:13px 46px;border:2px solid var(--azul);border-radius:999px;font-size:16px;background:#fff;color:var(--negro);box-sizing:border-box;}
+  .buscador input:focus{outline:none;border-color:var(--azul-brillante);box-shadow:0 0 0 3px rgba(30,91,255,.18);}
+  .buscador input::-webkit-search-cancel-button{display:none;}
+  .buscador-lupa{position:absolute;left:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);pointer-events:none;}
+  .buscador-lupa::before{content:"";position:absolute;left:0;top:0;width:12px;height:12px;border:2.5px solid var(--azul);border-radius:50%;}
+  .buscador-lupa::after{content:"";position:absolute;left:10px;top:11px;width:2.5px;height:8px;background:var(--azul);transform:rotate(-45deg);transform-origin:top left;}
+  .buscador-limpiar{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:28px;height:28px;border:0;border-radius:50%;background:#e6e9ff;cursor:pointer;padding:0;}
+  .buscador-limpiar::before,.buscador-limpiar::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2.5px;background:var(--azul);}
+  .buscador-limpiar::before{transform:translate(-50%,-50%) rotate(45deg);}
+  .buscador-limpiar::after{transform:translate(-50%,-50%) rotate(-45deg);}
+  .sin-resultados{text-align:center;color:var(--texto-gris);background:#fff;border:1px dashed #c9d4ff;border-radius:12px;padding:18px;margin:8px 0 0;}
   /* Lo nuevo */
   #lo-nuevo{background:#eaf0ff;padding-bottom:34px;}
   .nuevo-contenedor{position:relative;}
@@ -261,6 +274,11 @@
     <h2>Catálogo</h2>
     <p class="subtitulo">Elige tu producto, pon la cantidad y mira tu total estimado al momento.</p>
     <p class="nota-precotizacion"><strong>Precotización:</strong> los costos pueden variar según el diseño, tamaño y colores. El total que ves aquí es un estimado; te confirmamos el precio final por WhatsApp.</p>
+    <div class="buscador">
+      <span class="buscador-lupa" aria-hidden="true"></span>
+      <input type="search" id="buscador-input" placeholder="Buscar en el catálogo... (ej. portacelular, maestra, llavero)" aria-label="Buscar en el catálogo">
+      <button class="buscador-limpiar" id="buscador-limpiar" type="button" aria-label="Limpiar búsqueda" hidden></button>
+    </div>
     <div class="filtros">
       <button type="button" class="activo" data-filtro="todos">Todos</button>
       <button type="button" data-filtro="esferas">Esferas</button>
@@ -270,7 +288,7 @@
     </div>
     <div class="grid">
 
-      <article class="tarjeta" data-categoria="esferas" data-base="70" data-tipo="estandar" data-producto="Esfera navideña con luz" data-nuevo="1">
+      <article class="tarjeta" data-categoria="esferas" data-base="70" data-tipo="estandar" data-producto="Esfera navideña con luz" data-keywords="esfera navidad navideña luz litofanía foto regalo personalizada decoración adorno arbolito nochebuena" data-nuevo="1">
         <div class="tarjeta-foto galeria" id="galeria-esfera">
           <div class="galeria-pista">
             <img class="foto esfera" src="assets/esfera.jpg" alt="Esfera navideña con luz personalizada con foto">
@@ -313,7 +331,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="estandar" data-producto="Llaveros con logo" data-nuevo="2">
+      <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="estandar" data-producto="Llaveros con logo" data-keywords="llavero logo negocio empresa publicidad marca personalizado" data-nuevo="2">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/llavero-logo.jpg" alt="Llavero con logo de negocio">
@@ -349,7 +367,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="estandar" data-producto="Llaveros con QR" data-nuevo="3">
+      <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="estandar" data-producto="Llaveros con QR" data-keywords="llavero qr código escaneo negocio menú contacto personalizado" data-nuevo="3">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/llavero-qr.jpg" alt="Llavero con código QR">
@@ -385,7 +403,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="llaveros" data-base="20" data-tipo="estandar" data-producto="Llaveros con forma personalizada" data-nuevo="4">
+      <article class="tarjeta" data-categoria="llaveros" data-base="20" data-tipo="estandar" data-producto="Llaveros con forma personalizada" data-keywords="llavero forma figura personaje personalizado mascota" data-nuevo="4">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/llavero-forma.jpg" alt="Llaveros con forma personalizada">
@@ -421,7 +439,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="doomsday" data-producto="Llaveros Avengers: Doomsday" data-nuevo="5">
+      <article class="tarjeta" data-categoria="llaveros" data-base="25" data-tipo="doomsday" data-producto="Llaveros Avengers: Doomsday" data-keywords="llavero avengers doomsday marvel doctor doom superhéroe colección película" data-nuevo="5">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/doomsday.jpg" alt="Llaveros Avengers Doomsday">
@@ -457,7 +475,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="llaveros" data-base="35" data-tipo="estandar" data-producto="Llavero portacelular" data-nuevo="9">
+      <article class="tarjeta" data-categoria="llaveros" data-base="35" data-tipo="estandar" data-producto="Llavero portacelular" data-keywords="portacelular celular teléfono soporte móvil llavero stand" data-nuevo="9">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/portacelular.jpg" alt="Llavero portacelular con el celular puesto">
@@ -499,7 +517,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="figuras" data-base="190" data-tipo="estandar" data-producto="Mario combo" data-nuevo="6">
+      <article class="tarjeta" data-categoria="figuras" data-base="190" data-tipo="estandar" data-producto="Mario combo" data-keywords="mario gorra honguito hongo nintendo videojuego colección combo" data-nuevo="6">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/mario.jpg" alt="Gorra de Mario y honguito en impresión 3D">
@@ -535,7 +553,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="figuras" data-base="60" data-tipo="varita" data-producto="Varita de Saúco" data-nuevo="7">
+      <article class="tarjeta" data-categoria="figuras" data-base="60" data-tipo="varita" data-producto="Varita de Saúco" data-keywords="varita harry potter hogwarts saúco mago magia reliquias colección" data-nuevo="7">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/varita.jpg" alt="Varita de Saúco en impresión 3D">
@@ -571,7 +589,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="accesorios" data-base="80" data-tipo="estandar" data-producto="Porta monedas para carro" data-nuevo="8">
+      <article class="tarjeta" data-categoria="accesorios" data-base="80" data-tipo="estandar" data-producto="Porta monedas para carro" data-keywords="porta monedas carro auto coche porta vasos organizador" data-nuevo="8">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/porta-monedas.jpg" alt="Porta monedas para carro en impresión 3D">
@@ -607,7 +625,7 @@
         </div>
       </article>
 
-      <article class="tarjeta" data-categoria="accesorios" data-base="80" data-tipo="estandar" data-producto="Bases para mandos de consola" data-nuevo="10">
+      <article class="tarjeta" data-categoria="accesorios" data-base="80" data-tipo="estandar" data-producto="Bases para mandos de consola" data-keywords="base mando control consola videojuego gamer playstation xbox spider-man spiderman araña soporte" data-nuevo="10">
         <div class="tarjeta-foto galeria">
           <div class="galeria-pista">
             <img class="foto" src="assets/bases-mandos.jpg" alt="Bases para mandos de consola con araña de Spider-Man">
@@ -657,6 +675,7 @@
       </article>
 
     </div>
+    <p class="sin-resultados" id="sin-resultados" hidden>No encontramos productos para esa búsqueda. Escríbenos por WhatsApp y te lo cotizamos.</p>
   </div>
 </section>
 
@@ -792,20 +811,57 @@ function textoBoton(nombre, cantidad, cot) {
 // ---------- Cableado de la página ----------
 document.addEventListener('DOMContentLoaded', function () {
   // Filtros por categoría (la tarjeta de idea siempre se queda visible)
+  // Filtros por categoría + buscador (la tarjeta de idea siempre se queda visible)
   var botonesFiltro = document.querySelectorAll('.filtros button');
-  var tarjetas = document.querySelectorAll('.tarjeta');
+  var tarjetasGrid = document.querySelectorAll('.grid .tarjeta');
+  var inputBuscador = document.getElementById('buscador-input');
+  var botonLimpiar = document.getElementById('buscador-limpiar');
+  var sinResultados = document.getElementById('sin-resultados');
+  var seccionNuevo = document.getElementById('lo-nuevo');
+  var filtroActual = 'todos';
+  function normalizar(s) {
+    var mapa = {'á':'a','é':'e','í':'i','ó':'o','ú':'u','ü':'u','ñ':'n'};
+    return s.toLowerCase().replace(/[áéíóúüñ]/g, function (c) { return mapa[c] || c; }).replace(/[^a-z0-9 ]/g, ' ');
+  }
+  var textosTarjeta = [];
+  tarjetasGrid.forEach(function (t) {
+    var partes = [];
+    partes.push(t.getAttribute('data-producto') || '');
+    partes.push(t.getAttribute('data-categoria') || '');
+    partes.push(t.getAttribute('data-keywords') || '');
+    var cuerpo = t.querySelector('.tarjeta-cuerpo');
+    if (cuerpo) partes.push(cuerpo.textContent);
+    textosTarjeta.push(normalizar(partes.join(' ')));
+  });
+  function aplicarFiltros() {
+    var q = normalizar(inputBuscador ? inputBuscador.value : '');
+    var palabras = q.split(/\s+/).filter(function (w) { return w.length > 0; });
+    var visibles = 0;
+    tarjetasGrid.forEach(function (t, i) {
+      if (t.classList.contains('tarjeta-idea')) { t.classList.remove('oculta'); return; }
+      var cat = t.getAttribute('data-categoria');
+      var porCategoria = filtroActual === 'todos' || cat === filtroActual;
+      var porBusqueda = palabras.length === 0 || palabras.every(function (pal) { return textosTarjeta[i].indexOf(pal) !== -1; });
+      if (porCategoria && porBusqueda) { t.classList.remove('oculta'); visibles++; }
+      else { t.classList.add('oculta'); }
+    });
+    if (sinResultados) sinResultados.hidden = !(palabras.length > 0 && visibles === 0);
+    if (botonLimpiar) botonLimpiar.hidden = !(inputBuscador && inputBuscador.value.length > 0);
+    if (seccionNuevo) seccionNuevo.style.display = palabras.length > 0 ? 'none' : '';
+  }
   botonesFiltro.forEach(function (btn) {
     btn.addEventListener('click', function () {
       botonesFiltro.forEach(function (b) { b.classList.remove('activo'); });
       btn.classList.add('activo');
-      var filtro = btn.getAttribute('data-filtro');
-      tarjetas.forEach(function (t) {
-        if (t.classList.contains('tarjeta-idea')) { t.classList.remove('oculta'); return; }
-        var cat = t.getAttribute('data-categoria');
-        if (filtro === 'todos' || cat === filtro) { t.classList.remove('oculta'); }
-        else { t.classList.add('oculta'); }
-      });
+      filtroActual = btn.getAttribute('data-filtro');
+      aplicarFiltros();
     });
+  });
+  if (inputBuscador) inputBuscador.addEventListener('input', aplicarFiltros);
+  if (botonLimpiar) botonLimpiar.addEventListener('click', function () {
+    inputBuscador.value = '';
+    aplicarFiltros();
+    inputBuscador.focus();
   });
 
   // Lo nuevo: clona las 5 tarjetas más recientes al carrusel (la tarjeta normal sigue en su lugar)
