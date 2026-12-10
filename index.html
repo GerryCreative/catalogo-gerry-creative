@@ -254,20 +254,21 @@
   .flotante-contenedor{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:flex-end;gap:10px;}
   .flotante{background:var(--verde-wa);color:#fff;text-decoration:none;font-weight:800;padding:13px 18px;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.3);font-size:15px;}
   .flotante:hover{background:var(--verde-wa-oscuro);}
-  .flotante-kaly{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.3);background:#fff;}
+  .flotante-kaly{width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.3);background:#fff;cursor:pointer;}
   .flotante-globo{position:absolute;left:0;bottom:calc(100% + 10px);background:#fff;color:var(--negro);font-weight:700;font-size:14px;padding:10px 14px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.2);white-space:nowrap;animation:globo .5s ease .8s backwards;}
   .flotante-globo::after{content:"";position:absolute;left:30px;bottom:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0;}
   @keyframes globo{from{opacity:0;transform:translateY(6px) scale(.95);}to{opacity:1;transform:none;}}
   @media (prefers-reduced-motion: reduce){ .flotante-globo{animation:none;} }
+  @media (max-width:400px){
+    .flotante-contenedor{right:10px;bottom:10px;gap:8px;}
+    .flotante-kaly{width:60px;height:60px;}
+    .flotante{padding:11px 14px;font-size:14px;}
+    .flotante-globo{font-size:13px;padding:8px 12px;}
+  }
   .flotante:hover{background:var(--verde-wa-oscuro);}
 
   /* Chat del catálogo (gratis, base de conocimiento) */
-  .chat-boton{position:fixed;left:14px;bottom:14px;z-index:70;width:56px;height:56px;border-radius:50%;border:0;background:var(--azul);box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
-  .chat-boton:hover{background:var(--azul-brillante);}
-  .chat-boton .burbuja{position:relative;width:26px;height:20px;background:#fff;border-radius:10px;}
-  .chat-boton .burbuja::after{content:"";position:absolute;left:6px;bottom:-6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0;border-left:0;}
-  .chat-boton .burbuja::before{content:"";position:absolute;left:6px;top:6px;width:14px;height:2px;background:var(--azul);box-shadow:0 5px 0 var(--azul),0 10px 0 var(--azul);}
-  .chat-ventana{position:fixed;left:14px;bottom:82px;z-index:70;width:350px;max-width:calc(100vw - 28px);height:min(480px,68vh);background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;}
+  .chat-ventana{position:fixed;right:14px;bottom:82px;z-index:70;width:350px;max-width:calc(100vw - 28px);height:min(480px,68vh);background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;}
   .chat-ventana.abierta{display:flex;}
   .chat-encabezado{background:var(--azul);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;}
   .chat-encabezado .chat-titulo{font-weight:800;font-size:15px;line-height:1.2;}
@@ -948,17 +949,16 @@
 </footer>
 
 <div class="flotante-contenedor">
-  <div class="flotante-globo">¡Escríbenos por WhatsApp!</div>
-  <img class="flotante-kaly" src="assets/kaly-boton.jpg" alt="Kaly">
+  <div class="flotante-globo">¿Tienes dudas? Pregúntame</div>
+  <img class="flotante-kaly" id="chat-kaly" src="assets/kaly-boton.jpg" alt="Kaly, abre el chat" role="button" tabindex="0" aria-label="Abrir chat con Kaly">
   <a class="flotante" href="https://wa.me/525628082409?text=Hola%2C%20quisiera%20informaci%C3%B3n%20del%20cat%C3%A1logo%20de%20Gerry%20Creative.">Chatear por WhatsApp</a>
 </div>
 
-<button class="chat-boton" id="chat-boton" type="button" aria-label="Abrir chat del catálogo"><span class="burbuja" aria-hidden="true"></span></button>
 <div class="chat-ventana" id="chat-ventana" role="dialog" aria-label="Chat de Gerry Creative">
   <div class="chat-encabezado">
     <div>
       <div class="chat-titulo">Gerry Creative</div>
-      <div class="chat-sub">Asistente del catálogo</div>
+      <div class="chat-sub">Kaly, la mascota</div>
     </div>
     <button class="chat-cerrar" id="chat-cerrar" type="button" aria-label="Cerrar chat"></button>
   </div>
@@ -1304,7 +1304,7 @@ var RESENAS_APROBADAS = [
 // (chat-kb.json, que Gerry enseña desde su panel) manda sobre esta inicial.
 (function () {
   var WA_NUM = '525628082409';
-  var boton = document.getElementById('chat-boton');
+  var boton = document.getElementById('chat-kaly');
   var ventana = document.getElementById('chat-ventana');
   var cerrarBtn = document.getElementById('chat-cerrar');
   var lista = document.getElementById('chat-mensajes');
@@ -1409,6 +1409,12 @@ var RESENAS_APROBADAS = [
       {etiqueta:'Hablar con Gerry', valor:'__hablar__', reset:true}
     ]);
   }
+  function chipsProducto() {
+    var arr = CHAT_PRODUCTOS.map(function (p, i) { return {etiqueta:p.corto, valor:'__prod_' + i}; });
+    arr.push({etiqueta:'Otro', valor:'__otro__', reset:true});
+    arr.push({etiqueta:'Atrás', valor:'__atras__'});
+    return arr;
+  }
   function buscarRespuesta(pregunta) {
     var t = norm(pregunta);
     // Peso por palabra clave: las que aparecen en pocas respuestas valen más
@@ -1443,7 +1449,7 @@ var RESENAS_APROBADAS = [
   function iniciarPedido() {
     pedido = {paso:'producto', producto:null};
     agregarMsg('Claro, te armo tu pedido. ¿Qué producto quieres? Elige uno:', 'bot');
-    ponerChips(CHAT_PRODUCTOS.map(function (p, i) { return {etiqueta:p.corto, valor:'__prod_' + i}; }));
+    ponerChips(chipsProducto());
   }
   function buscarProducto(texto) {
     var t = norm(texto);
@@ -1469,10 +1475,23 @@ var RESENAS_APROBADAS = [
   function procesarEntrada(texto) {
     var t = (texto || '').trim();
     if (!t) return;
-    if (t === '__hablar__') {
+    if (t === '__hablar__' || t === '__otro__') {
       var n0 = agregarMsg('Claro, te paso con Gerry por WhatsApp.', 'bot');
       agregarBotonWA(n0, 'Hablar con Gerry por WhatsApp', 'Hola, quisiera información del catálogo de Gerry Creative.');
       chipsPrincipales();
+      return;
+    }
+    if (t === '__atras__') {
+      if (pedido && pedido.paso === 'cantidad') {
+        pedido.paso = 'producto';
+        pedido.producto = null;
+        agregarMsg('Claro, ¿qué producto quieres? Elige uno:', 'bot');
+        ponerChips(chipsProducto());
+      } else {
+        pedido = null;
+        agregarMsg('De acuerdo, ¿en qué te ayudo?', 'bot');
+        chipsPrincipales();
+      }
       return;
     }
     if (t.indexOf('__prod_') === 0) {
@@ -1483,7 +1502,7 @@ var RESENAS_APROBADAS = [
       pedido.producto = prod;
       pedido.paso = 'cantidad';
       agregarMsg('¿Cuántas piezas de ' + prod.nombre + ' quieres?', 'bot');
-      ponerChips([{etiqueta:'1', valor:'1'}, {etiqueta:'5', valor:'5'}, {etiqueta:'10', valor:'10'}, {etiqueta:'20', valor:'20'}]);
+      ponerChips([{etiqueta:'1', valor:'1'}, {etiqueta:'5', valor:'5'}, {etiqueta:'10', valor:'10'}, {etiqueta:'20', valor:'20'}, {etiqueta:'Atrás', valor:'__atras__'}]);
       return;
     }
     agregarMsg(t, 'yo');
@@ -1492,13 +1511,13 @@ var RESENAS_APROBADAS = [
         var prod2 = buscarProducto(t);
         if (!prod2) {
           agregarMsg('No encontré ese producto en el catálogo. Elige uno de los botones o escríbeme por WhatsApp y te lo cotizamos.', 'bot');
-          ponerChips(CHAT_PRODUCTOS.map(function (p, i) { return {etiqueta:p.corto, valor:'__prod_' + i}; }));
+          ponerChips(chipsProducto());
           return;
         }
         pedido.producto = prod2;
         pedido.paso = 'cantidad';
         agregarMsg('¿Cuántas piezas de ' + prod2.nombre + ' quieres?', 'bot');
-        ponerChips([{etiqueta:'1', valor:'1'}, {etiqueta:'5', valor:'5'}, {etiqueta:'10', valor:'10'}, {etiqueta:'20', valor:'20'}]);
+        ponerChips([{etiqueta:'1', valor:'1'}, {etiqueta:'5', valor:'5'}, {etiqueta:'10', valor:'10'}, {etiqueta:'20', valor:'20'}, {etiqueta:'Atrás', valor:'__atras__'}]);
         return;
       }
       if (pedido.paso === 'cantidad') {
@@ -1522,7 +1541,7 @@ var RESENAS_APROBADAS = [
     }
     var tn = norm(t);
     if (esSaludo(tn)) {
-      agregarMsg('¡Hola! Soy el asistente del catálogo de Gerry Creative. Pregúntame por precios, cómo pedir o mayoreo, o toca un botón.', 'bot');
+      agregarMsg('¡Hola! Soy Kaly, la mascota de Gerry Creative. ¿Tienes dudas? Pregúntame por precios, cómo pedir o mayoreo, o toca un botón.', 'bot');
       chipsPrincipales();
       return;
     }
@@ -1552,10 +1571,13 @@ var RESENAS_APROBADAS = [
     var abierta = ventana.classList.toggle('abierta');
     if (abierta && !saludoMostrado) {
       saludoMostrado = true;
-      agregarMsg('¡Hola! Soy el asistente del catálogo de Gerry Creative. Pregúntame por precios, cómo pedir o mayoreo, o toca un botón.', 'bot');
+      agregarMsg('¡Hola! Soy Kaly, la mascota de Gerry Creative. ¿Tienes dudas? Pregúntame por precios, cómo pedir o mayoreo, o toca un botón.', 'bot');
       chipsPrincipales();
     }
     if (abierta) entrada.focus();
+  });
+  boton.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); boton.click(); }
   });
 })();
 </script>
