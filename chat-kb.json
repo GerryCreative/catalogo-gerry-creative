@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T06:11:52.357Z",
+  "updatedAt": "2026-12-10T06:25:59.018Z",
   "items": [
     {
       "id": 1,
@@ -229,7 +229,7 @@
     {
       "id": 19,
       "pregunta": "¿Cuál es su WhatsApp? ¿Cómo los contacto?",
-      "respuesta": "Nos puedes escribir por WhatsApp al 56 2808 2409. ¡Te contestamos en cuanto podamos!",
+      "respuesta": "Nos puedes escribir por WhatsApp al 56 2808 2409. O seleccionando cualquier botón de cotización en alguna publicación para poder comunicarte por Whatsapp",
       "keywords": [
         "whatsapp",
         "teléfono",
@@ -237,7 +237,12 @@
         "número",
         "numero",
         "contacto",
-        "contactar"
+        "contactar",
+        "WhatsApp",
+        "whats",
+        "escribir por Whatsapp",
+        "mandar msj",
+        "mensaje"
       ]
     },
     {
