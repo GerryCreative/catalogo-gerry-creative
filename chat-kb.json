@@ -1,1 +1,281 @@
-{"items":[{"id":"kb-esfera","keywords":["esfera","luz","navidena","navidad","foto"],"pregunta":"¿Cuánto cuesta la esfera con luz?","respuesta":"La esfera navideña con luz cuesta $70 c/u. Es personalizada con tu foto. *Precios sin envío."},{"id":"kb-llavero-logo","keywords":["llavero","logo","negocio","empresa"],"pregunta":"¿Cuánto cuesta un llavero con logo?","respuesta":"Los llaveros con tu logo cuestan desde $25 c/u. *Precios sin envío."},{"id":"kb-llavero-qr","keywords":["llavero","qr","codigo","menu"],"pregunta":"¿Cuánto cuesta un llavero con QR?","respuesta":"Los llaveros con código QR cuestan desde $25 c/u. El QR puede abrir tu WhatsApp, tu menú o tu página. *Precios sin envío."},{"id":"kb-llavero-forma","keywords":["llavero","forma","personalizado","personalizada","figura"],"pregunta":"¿Cuánto cuesta un llavero con forma personalizada?","respuesta":"Los llaveros con forma personalizada cuestan desde $20 c/u. *Precios sin envío."},{"id":"kb-avengers","keywords":["avengers","doomsday","doom","marvel"],"pregunta":"¿Cuánto cuestan los llaveros de Avengers?","respuesta":"Los llaveros de Avengers Doomsday cuestan $25 c/u, o el paquete de 4 por $85. *Precios sin envío."},{"id":"kb-portacelular","keywords":["portacelular","celular","telefono","soporte"],"pregunta":"¿Cuánto cuesta el llavero portacelular?","respuesta":"El llavero portacelular cuesta desde $35 c/u. *Precios sin envío."},{"id":"kb-mario","keywords":["mario","combo","gorra","honguito","hongo"],"pregunta":"¿Cuánto cuesta el combo de Mario?","respuesta":"El combo de Mario cuesta $190. También se venden por separado: la gorra $160 y el honguito $70. *Precios sin envío."},{"id":"kb-varita","keywords":["varita","harry","potter","sauco","mago"],"pregunta":"¿Cuánto cuesta la varita?","respuesta":"La varita cuesta de $60 a $150, según el diseño. *Precios sin envío."},{"id":"kb-portamonedas","keywords":["porta monedas","monedas","carro","auto","coche"],"pregunta":"¿Cuánto cuesta el porta monedas?","respuesta":"El porta monedas para carro cuesta $80 c/u. *Precios sin envío."},{"id":"kb-bases","keywords":["base","bases","mando","mandos","consola","control","gamer"],"pregunta":"¿Cuánto cuestan las bases para mandos?","respuesta":"Las bases para mandos de consola cuestan $80 c/u. *Precios sin envío."},{"id":"kb-cortador","keywords":["cortador","galleta","jengibre","cocina","reposteria"],"pregunta":"¿Cuánto cuesta el cortador de galleta?","respuesta":"El cortador de galleta de jengibre cuesta $65 c/u. Mide 15 cm e incluye cortador y sello. *Precios sin envío."},{"id":"kb-organizador","keywords":["organizador","escritorio","modular","oficina","lapicero"],"pregunta":"¿Cuánto cuesta el organizador de escritorio?","respuesta":"El organizador de escritorio modular (3 piezas) cuesta desde $220. *Precios sin envío."},{"id":"kb-como-pedir","keywords":["como pedir","pedir","ordenar","comprar","encargar","pasos"],"pregunta":"¿Cómo puedo pedir?","respuesta":"Pedir es así: 1) Elige tu producto en el catálogo. 2) Mándanos WhatsApp con tu precotización. 3) Apártalo con el 50% de anticipo. 4) Te entregamos en el punto a convenir y pagas el resto contra entrega."},{"id":"kb-anticipo","keywords":["anticipo","apartado","deposito"],"pregunta":"¿Cuánto es el anticipo?","respuesta":"El anticipo es el 50% para apartar tu pedido, y el otro 50% se paga contra entrega."},{"id":"kb-entrega","keywords":["entrega","entregan","domicilio","recibir"],"pregunta":"¿Dónde entregan?","respuesta":"Entregamos en un punto a convenir para ambas partes. Si es entrega a domicilio, incluye costo extra según la ubicación."},{"id":"kb-mayoreo","keywords":["mayoreo","mayorista","negocios","cantidad","descuento","volumen"],"pregunta":"¿Tienen mayoreo?","respuesta":"Sí, a partir de 10 piezas aplicamos precio de mayoreo. Escríbenos por WhatsApp y te cotizamos para tu negocio."},{"id":"kb-precios","keywords":["precios","precio","cuanto cuesta","lista","catalogo","costo"],"pregunta":"¿Cuáles son los precios?","respuesta":"Estos son nuestros precios: esfera con luz $70 c/u, llaveros con logo o QR desde $25 c/u, llavero con forma desde $20 c/u, Avengers $25 c/u o 4 por $85, portacelular desde $35 c/u, Mario combo $190, varita de $60 a $150, porta monedas $80 c/u, bases para mandos $80 c/u, cortador de galleta $65 c/u y organizador de escritorio desde $220. *Precios sin envío."},{"id":"kb-contacto","keywords":["contacto","whatsapp","telefono","correo","email","facebook","instagram","numero"],"pregunta":"¿Cómo los contacto?","respuesta":"Por WhatsApp al 56 2808 2409, o por correo a gerrycreative1102@gmail.com. También estamos en Facebook como Gerry Creative y en Instagram como @gerry_creative."},{"id":"kb-ubicacion","keywords":["ubicacion","donde estan","chimalhuacan","direccion"],"pregunta":"¿Dónde están ubicados?","respuesta":"Estamos en Chimalhuacán, Estado de México. La entrega es en un punto a convenir."},{"id":"kb-idea","keywords":["idea","personalizado","personalizada","diseno","cotizar","cotizacion","otro"],"pregunta":"¿Hacen diseños personalizados?","respuesta":"Sí, hacemos tu idea en impresión 3D. Cuéntanos tu idea por WhatsApp y te la cotizamos."},{"id":"kb-que-hacen","keywords":["que hacen","servicios","impresion","3d"],"pregunta":"¿Qué hacen en Gerry Creative?","respuesta":"Hacemos impresión 3D personalizada: llaveros, esferas con luz, figuras y más. Tu idea, llevada a la realidad en 3D."}],"updatedAt":"2026-12-10T06:00:00Z","version":1}
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T06:11:52.357Z",
+  "items": [
+    {
+      "id": 1,
+      "pregunta": "Hola, buenas",
+      "respuesta": "¡Hola! Bienvenido a Gerry Creative. Pregúntame por productos, precios o cómo pedir y con gusto te ayudo.",
+      "keywords": [
+        "hola",
+        "buenas",
+        "buenos días",
+        "buenas tardes",
+        "buenas noches"
+      ]
+    },
+    {
+      "id": 2,
+      "pregunta": "¿Qué es Gerry Creative? ¿Qué hacen?",
+      "respuesta": "Gerry Creative es un proyecto especializado en diseño e impresión 3D, dedicado a transformar ideas en piezas decorativas, funcionales y totalmente personalizadas. Creamos desde detalles únicos para regalar —como llaveros, lámparas y esferas con luz— hasta organizadores y accesorios hechos a la medida, cuidando cada detalle y acabado para dar vida a productos originales con un toque especial.",
+      "keywords": [
+        "qué es",
+        "quiénes son",
+        "qué hacen",
+        "impresión 3d",
+        "gerry creative"
+      ]
+    },
+    {
+      "id": 3,
+      "pregunta": "¿Qué productos venden? ¿Qué tienen en el catálogo?",
+      "respuesta": "Tenemos esferas navideñas con luz, llaveros (con logo o QR, de forma, de Avengers y portacelular), el combo de Mario, varita de saúco, porta monedas, bases para mandos de consola, cortador de galleta,  organizador de escritorio modular, entre muchas cosas más. Todo se hace en impresión 3D y mucho es personalizable.\nSi no encuentras algo, puedes preguntar con toda confianza!!!",
+      "keywords": [
+        "productos",
+        "venden",
+        "catálogo",
+        "qué tienen",
+        "qué venden",
+        "vendes"
+      ]
+    },
+    {
+      "id": 4,
+      "pregunta": "¿Cuánto cuesta la esfera navideña con luz?",
+      "respuesta": "La esfera navideña personalizada con luz cuesta $70 MXN cada una. Lleva tu foto impresa en litofanía y se ve hermosa encendida. *Mayoreo a partir de 10 piezas.",
+      "keywords": [
+        "esfera",
+        "esferas",
+        "litofanía",
+        "litofania",
+        "luz",
+        "navideña",
+        "navidad"
+      ]
+    },
+    {
+      "id": 5,
+      "pregunta": "¿Cuánto cuestan los llaveros con logo o código QR?",
+      "respuesta": "Los llaveros con tu logo o con código QR cuestan desde $25 MXN cada uno. *Mayoreo a partir de 10 piezas.",
+      "keywords": [
+        "llavero",
+        "llaveros",
+        "logo",
+        "qr",
+        "código qr",
+        "codigo qr"
+      ]
+    },
+    {
+      "id": 6,
+      "pregunta": "¿Cuánto cuestan los llaveros de forma?",
+      "respuesta": "Los llaveros de forma (la figura o silueta que quieras) cuestan desde $20 MXN cada uno. *Mayoreo a partir de 10 piezas.",
+      "keywords": [
+        "llavero de forma",
+        "forma",
+        "silueta",
+        "llavero",
+        "llaveros"
+      ]
+    },
+    {
+      "id": 7,
+      "pregunta": "¿Cuánto cuestan los llaveros de Avengers Doomsday?",
+      "respuesta": "Los llaveros de Avengers: Doomsday cuestan $25 MXN cada uno, o el paquete de 4 por $85 MXN. *Mayoreo a partir de 10 piezas.",
+      "keywords": [
+        "avengers",
+        "doomsday",
+        "vengadores",
+        "llavero",
+        "paquete"
+      ]
+    },
+    {
+      "id": 8,
+      "pregunta": "¿Cuánto cuesta el llavero portacelular?",
+      "respuesta": "El llavero portacelular cuesta desde $35 MXN cada uno: es llavero y base para apoyar tu celular. *Mayoreo a partir de 10 piezas.",
+      "keywords": [
+        "portacelular",
+        "porta celular",
+        "celular",
+        "llavero portacelular"
+      ]
+    },
+    {
+      "id": 9,
+      "pregunta": "¿Cuánto cuesta el combo de Mario?",
+      "respuesta": "El combo de Mario cuesta $190 MXN e incluye la gorra y el honguito. Por separado: gorra $160 MXN y honguito $70 MXN.",
+      "keywords": [
+        "mario",
+        "combo",
+        "gorra",
+        "honguito",
+        "hongo"
+      ]
+    },
+    {
+      "id": 10,
+      "pregunta": "¿Cuánto cuesta la varita de saúco?",
+      "respuesta": "La varita de saúco cuesta entre $60 y $150 MXN, según el tamaño que elijas.",
+      "keywords": [
+        "varita",
+        "saúco",
+        "sauco",
+        "varita de saúco"
+      ]
+    },
+    {
+      "id": 11,
+      "pregunta": "¿Cuánto cuesta el porta monedas?",
+      "respuesta": "El porta monedas cuesta $80 MXN.",
+      "keywords": [
+        "porta monedas",
+        "portamonedas",
+        "monedero",
+        "monedas"
+      ]
+    },
+    {
+      "id": 12,
+      "pregunta": "¿Cuánto cuestan las bases para mandos de consola?",
+      "respuesta": "Las bases para mandos de consola cuestan $80 MXN cada una.",
+      "keywords": [
+        "base",
+        "bases",
+        "mando",
+        "mandos",
+        "consola",
+        "control",
+        "xbox",
+        "playstation"
+      ]
+    },
+    {
+      "id": 13,
+      "pregunta": "¿Cuánto cuesta el cortador de galleta?",
+      "respuesta": "El cortador de galleta cuesta $65 MXN. Es cortador y sello, de 15 cm, y hay varios colores.",
+      "keywords": [
+        "cortador",
+        "galleta",
+        "galletas",
+        "jengibre",
+        "sello"
+      ]
+    },
+    {
+      "id": 14,
+      "pregunta": "¿Cuánto cuesta el organizador de escritorio modular?",
+      "respuesta": "El organizador de escritorio modular cuesta desde $220 MXN, según los módulos que quieras armar.",
+      "keywords": [
+        "organizador",
+        "escritorio",
+        "modular"
+      ]
+    },
+    {
+      "id": 15,
+      "pregunta": "¿Cómo puedo pedir? ¿Cómo compro?",
+      "respuesta": "Pedir es fácil, son 4 pasos: 1) Elige tu producto en el catálogo. 2) Mándanos un WhatsApp al 56 2808 2409 con el producto y la cantidad. 3) Apartas tu pedido con el 50% de anticipo. 4) Acordamos el punto de entrega y te entregamos tu pedido.",
+      "keywords": [
+        "cómo pido",
+        "como pido",
+        "pedir",
+        "comprar",
+        "encargar",
+        "ordenar",
+        "cómo compro",
+        "pedido",
+        "como hago un pedido",
+        "como puedo comprar"
+      ]
+    },
+    {
+      "id": 16,
+      "pregunta": "¿Piden anticipo para apartar?",
+      "respuesta": "Sí: para apartar tu pedido pedimos el 50% de anticipo, y el resto lo pagas al momento de la entrega.",
+      "keywords": [
+        "anticipo",
+        "apartado",
+        "apartar",
+        "depósito",
+        "deposito",
+        "50%"
+      ]
+    },
+    {
+      "id": 17,
+      "pregunta": "¿Dónde entregan? ¿Cómo es la entrega?",
+      "respuesta": "La entrega es en un punto a convenir: al confirmar tu pedido acordamos contigo el lugar y la hora de entrega.",
+      "keywords": [
+        "entrega",
+        "entregan",
+        "dónde entregan",
+        "recoger",
+        "punto de entrega"
+      ]
+    },
+    {
+      "id": 18,
+      "pregunta": "¿Manejan mayoreo?",
+      "respuesta": "Sí, manejamos mayoreo a partir de 10 piezas. Escríbenos por WhatsApp al 56 2808 2409 y te cotizamos según la cantidad.",
+      "keywords": [
+        "mayoreo",
+        "por mayor",
+        "muchas piezas",
+        "negocio",
+        "cantidad"
+      ]
+    },
+    {
+      "id": 19,
+      "pregunta": "¿Cuál es su WhatsApp? ¿Cómo los contacto?",
+      "respuesta": "Nos puedes escribir por WhatsApp al 56 2808 2409. ¡Te contestamos en cuanto podamos!",
+      "keywords": [
+        "whatsapp",
+        "teléfono",
+        "telefono",
+        "número",
+        "numero",
+        "contacto",
+        "contactar"
+      ]
+    },
+    {
+      "id": 20,
+      "pregunta": "¿Cuál es su correo electrónico?",
+      "respuesta": "Nuestro correo es gerrycreative1102@gmail.com.",
+      "keywords": [
+        "correo",
+        "email",
+        "mail",
+        "correo electrónico"
+      ]
+    },
+    {
+      "id": 21,
+      "pregunta": "¿Dónde están ubicados?",
+      "respuesta": "Te comento, somos un negocio con presencia online, no contamos con un espacio físico, estamos en Chimalhuacán, Estado de México y podemos realizar tu entrega sin problemas!!!!",
+      "keywords": [
+        "dónde están",
+        "ubicados",
+        "ubicación",
+        "ubican",
+        "chimalhuacán",
+        "chimalhuacan",
+        "local"
+      ]
+    },
+    {
+      "id": 22,
+      "pregunta": "Cómo realizo el pago? A dónde pago?",
+      "respuesta": "En cuanto mandes mensaje por Whatsapp, te compartiremos una cotización en imagen o PDF con toda la información para que puedas realizar la transferencia!!!",
+      "keywords": [
+        "Pagar",
+        "pago",
+        "transferencia",
+        "como pago",
+        "en dónde pago"
+      ]
+    }
+  ]
+}
