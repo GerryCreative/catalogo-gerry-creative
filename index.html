@@ -260,6 +260,34 @@
   @keyframes globo{from{opacity:0;transform:translateY(6px) scale(.95);}to{opacity:1;transform:none;}}
   @media (prefers-reduced-motion: reduce){ .flotante-globo{animation:none;} }
   .flotante:hover{background:var(--verde-wa-oscuro);}
+
+  /* Chat del catálogo (gratis, base de conocimiento) */
+  .chat-boton{position:fixed;left:14px;bottom:14px;z-index:70;width:56px;height:56px;border-radius:50%;border:0;background:var(--azul);box-shadow:0 4px 16px rgba(0,0,0,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;}
+  .chat-boton:hover{background:var(--azul-brillante);}
+  .chat-boton .burbuja{position:relative;width:26px;height:20px;background:#fff;border-radius:10px;}
+  .chat-boton .burbuja::after{content:"";position:absolute;left:6px;bottom:-6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0;border-left:0;}
+  .chat-boton .burbuja::before{content:"";position:absolute;left:6px;top:6px;width:14px;height:2px;background:var(--azul);box-shadow:0 5px 0 var(--azul),0 10px 0 var(--azul);}
+  .chat-ventana{position:fixed;left:14px;bottom:82px;z-index:70;width:350px;max-width:calc(100vw - 28px);height:min(480px,68vh);background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;}
+  .chat-ventana.abierta{display:flex;}
+  .chat-encabezado{background:var(--azul);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;}
+  .chat-encabezado .chat-titulo{font-weight:800;font-size:15px;line-height:1.2;}
+  .chat-encabezado .chat-sub{font-size:12px;color:#dbe4ff;}
+  .chat-cerrar{margin-left:auto;background:transparent;border:0;cursor:pointer;width:28px;height:28px;position:relative;padding:0;flex:none;}
+  .chat-cerrar::before,.chat-cerrar::after{content:"";position:absolute;left:5px;top:13px;width:18px;height:2px;background:#fff;}
+  .chat-cerrar::before{transform:rotate(45deg);}
+  .chat-cerrar::after{transform:rotate(-45deg);}
+  .chat-mensajes{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--gris);}
+  .chat-msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4;white-space:pre-line;overflow-wrap:break-word;}
+  .chat-msg.bot{background:#fff;align-self:flex-start;border:1px solid #e3e3e3;}
+  .chat-msg.yo{background:var(--azul-brillante);color:#fff;align-self:flex-end;}
+  .chat-wa{display:inline-block;margin-top:8px;background:var(--verde-wa);color:#fff;text-decoration:none;font-weight:800;padding:9px 14px;border-radius:999px;font-size:14px;}
+  .chat-chips{display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px;background:#fff;border-top:1px solid #e8e8e8;}
+  .chat-chip{border:1px solid var(--azul-brillante);color:var(--azul);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;}
+  .chat-chip:hover{background:#eaf0ff;}
+  .chat-entrada{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #e8e8e8;}
+  .chat-entrada input{flex:1;min-width:0;border:1px solid #ccc;border-radius:999px;padding:9px 14px;font-size:14px;font-family:inherit;}
+  .chat-entrada button{border:0;background:var(--azul);color:#fff;font-weight:800;border-radius:999px;padding:9px 16px;font-size:14px;cursor:pointer;font-family:inherit;}
+  .chat-entrada button:hover{background:var(--azul-brillante);}
 </style>
 </head>
 <body>
@@ -925,6 +953,23 @@
   <a class="flotante" href="https://wa.me/525628082409?text=Hola%2C%20quisiera%20informaci%C3%B3n%20del%20cat%C3%A1logo%20de%20Gerry%20Creative.">Chatear por WhatsApp</a>
 </div>
 
+<button class="chat-boton" id="chat-boton" type="button" aria-label="Abrir chat del catálogo"><span class="burbuja" aria-hidden="true"></span></button>
+<div class="chat-ventana" id="chat-ventana" role="dialog" aria-label="Chat de Gerry Creative">
+  <div class="chat-encabezado">
+    <div>
+      <div class="chat-titulo">Gerry Creative</div>
+      <div class="chat-sub">Asistente del catálogo</div>
+    </div>
+    <button class="chat-cerrar" id="chat-cerrar" type="button" aria-label="Cerrar chat"></button>
+  </div>
+  <div class="chat-mensajes" id="chat-mensajes"></div>
+  <div class="chat-chips" id="chat-chips"></div>
+  <div class="chat-entrada">
+    <input type="text" id="chat-input" placeholder="Escribe tu pregunta..." aria-label="Escribe tu pregunta" autocomplete="off">
+    <button id="chat-enviar" type="button">Enviar</button>
+  </div>
+</div>
+
 <script>
 // ---------- Precotización: funciones puras (tabla interna de mayoreo) ----------
 function factorMayoreo(cantidad) {
@@ -1251,6 +1296,267 @@ var RESENAS_APROBADAS = [
   if (ant) ant.addEventListener('click', function () { carrusel.scrollBy({ left: -paso, behavior: 'smooth' }); });
   if (sig) sig.addEventListener('click', function () { carrusel.scrollBy({ left: paso, behavior: 'smooth' }); });
 
+})();
+
+// ---------- Chat del catálogo (gratis, base de conocimiento) ----------
+// Responde solo con lo que sabe (base de conocimiento). Si no sabe, no inventa:
+// pasa al cliente a WhatsApp con su pregunta ya escrita. La base publicada
+// (chat-kb.json, que Gerry enseña desde su panel) manda sobre esta inicial.
+(function () {
+  var WA_NUM = '525628082409';
+  var boton = document.getElementById('chat-boton');
+  var ventana = document.getElementById('chat-ventana');
+  var cerrarBtn = document.getElementById('chat-cerrar');
+  var lista = document.getElementById('chat-mensajes');
+  var chipsEl = document.getElementById('chat-chips');
+  var entrada = document.getElementById('chat-input');
+  var enviarBtn = document.getElementById('chat-enviar');
+  if (!boton || !ventana || !lista || !chipsEl || !entrada || !enviarBtn) return;
+
+  var CHAT_KB_INICIAL = [
+    {id:'kb-esfera', pregunta:'¿Cuánto cuesta la esfera con luz?', respuesta:'La esfera navideña con luz cuesta $70 c/u. Es personalizada con tu foto. *Precios sin envío.', keywords:['esfera','luz','navidena','navidad','foto']},
+    {id:'kb-llavero-logo', pregunta:'¿Cuánto cuesta un llavero con logo?', respuesta:'Los llaveros con tu logo cuestan desde $25 c/u. *Precios sin envío.', keywords:['llavero','logo','negocio','empresa']},
+    {id:'kb-llavero-qr', pregunta:'¿Cuánto cuesta un llavero con QR?', respuesta:'Los llaveros con código QR cuestan desde $25 c/u. El QR puede abrir tu WhatsApp, tu menú o tu página. *Precios sin envío.', keywords:['llavero','qr','codigo','menu']},
+    {id:'kb-llavero-forma', pregunta:'¿Cuánto cuesta un llavero con forma personalizada?', respuesta:'Los llaveros con forma personalizada cuestan desde $20 c/u. *Precios sin envío.', keywords:['llavero','forma','personalizado','personalizada','figura']},
+    {id:'kb-avengers', pregunta:'¿Cuánto cuestan los llaveros de Avengers?', respuesta:'Los llaveros de Avengers Doomsday cuestan $25 c/u, o el paquete de 4 por $85. *Precios sin envío.', keywords:['avengers','doomsday','doom','marvel']},
+    {id:'kb-portacelular', pregunta:'¿Cuánto cuesta el llavero portacelular?', respuesta:'El llavero portacelular cuesta desde $35 c/u. *Precios sin envío.', keywords:['portacelular','celular','telefono','soporte']},
+    {id:'kb-mario', pregunta:'¿Cuánto cuesta el combo de Mario?', respuesta:'El combo de Mario cuesta $190. También se venden por separado: la gorra $160 y el honguito $70. *Precios sin envío.', keywords:['mario','combo','gorra','honguito','hongo']},
+    {id:'kb-varita', pregunta:'¿Cuánto cuesta la varita?', respuesta:'La varita cuesta de $60 a $150, según el diseño. *Precios sin envío.', keywords:['varita','harry','potter','sauco','mago']},
+    {id:'kb-portamonedas', pregunta:'¿Cuánto cuesta el porta monedas?', respuesta:'El porta monedas para carro cuesta $80 c/u. *Precios sin envío.', keywords:['porta monedas','monedas','carro','auto','coche']},
+    {id:'kb-bases', pregunta:'¿Cuánto cuestan las bases para mandos?', respuesta:'Las bases para mandos de consola cuestan $80 c/u. *Precios sin envío.', keywords:['base','bases','mando','mandos','consola','control','gamer']},
+    {id:'kb-cortador', pregunta:'¿Cuánto cuesta el cortador de galleta?', respuesta:'El cortador de galleta de jengibre cuesta $65 c/u. Mide 15 cm e incluye cortador y sello. *Precios sin envío.', keywords:['cortador','galleta','jengibre','cocina','reposteria']},
+    {id:'kb-organizador', pregunta:'¿Cuánto cuesta el organizador de escritorio?', respuesta:'El organizador de escritorio modular (3 piezas) cuesta desde $220. *Precios sin envío.', keywords:['organizador','escritorio','modular','oficina','lapicero']},
+    {id:'kb-como-pedir', pregunta:'¿Cómo puedo pedir?', respuesta:'Pedir es así: 1) Elige tu producto en el catálogo. 2) Mándanos WhatsApp con tu precotización. 3) Apártalo con el 50% de anticipo. 4) Te entregamos en el punto a convenir y pagas el resto contra entrega.', keywords:['como pedir','pedir','ordenar','comprar','encargar','pasos']},
+    {id:'kb-anticipo', pregunta:'¿Cuánto es el anticipo?', respuesta:'El anticipo es el 50% para apartar tu pedido, y el otro 50% se paga contra entrega.', keywords:['anticipo','apartado','deposito']},
+    {id:'kb-entrega', pregunta:'¿Dónde entregan?', respuesta:'Entregamos en un punto a convenir para ambas partes. Si es entrega a domicilio, incluye costo extra según la ubicación.', keywords:['entrega','entregan','domicilio','recibir']},
+    {id:'kb-mayoreo', pregunta:'¿Tienen mayoreo?', respuesta:'Sí, a partir de 10 piezas aplicamos precio de mayoreo. Escríbenos por WhatsApp y te cotizamos para tu negocio.', keywords:['mayoreo','mayorista','negocios','cantidad','descuento','volumen']},
+    {id:'kb-precios', pregunta:'¿Cuáles son los precios?', respuesta:'Estos son nuestros precios: esfera con luz $70 c/u, llaveros con logo o QR desde $25 c/u, llavero con forma desde $20 c/u, Avengers $25 c/u o 4 por $85, portacelular desde $35 c/u, Mario combo $190, varita de $60 a $150, porta monedas $80 c/u, bases para mandos $80 c/u, cortador de galleta $65 c/u y organizador de escritorio desde $220. *Precios sin envío.', keywords:['precios','precio','cuanto cuesta','lista','catalogo','costo']},
+    {id:'kb-contacto', pregunta:'¿Cómo los contacto?', respuesta:'Por WhatsApp al 56 2808 2409, o por correo a gerrycreative1102@gmail.com. También estamos en Facebook como Gerry Creative y en Instagram como @gerry_creative.', keywords:['contacto','whatsapp','telefono','correo','email','facebook','instagram','numero']},
+    {id:'kb-ubicacion', pregunta:'¿Dónde están ubicados?', respuesta:'Estamos en Chimalhuacán, Estado de México. La entrega es en un punto a convenir.', keywords:['ubicacion','donde estan','chimalhuacan','direccion']},
+    {id:'kb-idea', pregunta:'¿Hacen diseños personalizados?', respuesta:'Sí, hacemos tu idea en impresión 3D. Cuéntanos tu idea por WhatsApp y te la cotizamos.', keywords:['idea','personalizado','personalizada','diseno','cotizar','cotizacion','otro']},
+    {id:'kb-que-hacen', pregunta:'¿Qué hacen en Gerry Creative?', respuesta:'Hacemos impresión 3D personalizada: llaveros, esferas con luz, figuras y más. Tu idea, llevada a la realidad en 3D.', keywords:['que hacen','servicios','impresion','3d']}
+  ];
+  var CHAT_PRODUCTOS = [
+    {corto:'Esfera', nombre:'Esfera navideña con luz', base:70, tipo:'estandar'},
+    {corto:'Llavero logo', nombre:'Llaveros con logo', base:25, tipo:'estandar'},
+    {corto:'Llavero QR', nombre:'Llaveros con QR', base:25, tipo:'estandar'},
+    {corto:'Llavero forma', nombre:'Llaveros con forma personalizada', base:20, tipo:'estandar'},
+    {corto:'Avengers', nombre:'Llaveros Avengers: Doomsday', base:25, tipo:'doomsday'},
+    {corto:'Portacelular', nombre:'Llavero portacelular', base:35, tipo:'estandar'},
+    {corto:'Mario combo', nombre:'Mario combo', base:190, tipo:'estandar'},
+    {corto:'Varita', nombre:'Varita de Saúco', base:60, tipo:'varita'},
+    {corto:'Porta monedas', nombre:'Porta monedas para carro', base:80, tipo:'estandar'},
+    {corto:'Bases mandos', nombre:'Bases para mandos de consola', base:80, tipo:'estandar'},
+    {corto:'Cortador', nombre:'Cortador de galleta de jengibre', base:65, tipo:'estandar'},
+    {corto:'Organizador', nombre:'Organizador de Escritorio Modular (3 Piezas) – Personalizable', base:220, tipo:'estandar'}
+  ];
+
+  var kb = CHAT_KB_INICIAL.slice();
+  var saludoMostrado = false;
+  var pedido = null; // {paso:'producto'|'cantidad', producto:objeto}
+
+  // Cargar la base publicada desde el panel (si existe, manda sobre la inicial)
+  try {
+    fetch('chat-kb.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (d && d.items && d.items.length) kb = d.items;
+    }).catch(function () {});
+  } catch (e) {}
+
+  function norm(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  function waLink(texto) {
+    return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(texto);
+  }
+  function agregarMsg(texto, quien) {
+    var d = document.createElement('div');
+    d.className = 'chat-msg ' + quien;
+    d.textContent = texto;
+    lista.appendChild(d);
+    lista.scrollTop = lista.scrollHeight;
+    return d;
+  }
+  function agregarBotonWA(nodo, textoBoton, mensajeWA) {
+    var a = document.createElement('a');
+    a.className = 'chat-wa';
+    a.href = waLink(mensajeWA);
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = textoBoton;
+    nodo.appendChild(a);
+    lista.scrollTop = lista.scrollHeight;
+  }
+  function ponerChips(listaChips) {
+    chipsEl.innerHTML = '';
+    listaChips.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chat-chip';
+      b.textContent = c.etiqueta;
+      b.addEventListener('click', function () {
+        if (c.reset) pedido = null;
+        procesarEntrada(c.valor);
+      });
+      chipsEl.appendChild(b);
+    });
+  }
+  function chipsPrincipales() {
+    ponerChips([
+      {etiqueta:'Precios', valor:'¿Cuáles son los precios?', reset:true},
+      {etiqueta:'Cómo pedir', valor:'¿Cómo puedo pedir?', reset:true},
+      {etiqueta:'Mayoreo', valor:'¿Tienen mayoreo?', reset:true},
+      {etiqueta:'Quiero pedir', valor:'Quiero pedir'},
+      {etiqueta:'Hablar con Gerry', valor:'__hablar__', reset:true}
+    ]);
+  }
+  function buscarRespuesta(pregunta) {
+    var t = norm(pregunta);
+    // Peso por palabra clave: las que aparecen en pocas respuestas valen más
+    // (así "avengers" le gana a "llavero" cuando preguntan por Avengers).
+    var df = {};
+    kb.forEach(function (item) {
+      var vistas = {};
+      (item.keywords || []).forEach(function (kw) {
+        var k = norm(kw);
+        if (!vistas[k]) { vistas[k] = true; df[k] = (df[k] || 0) + 1; }
+      });
+    });
+    var mejor = null, mejorP = 0;
+    kb.forEach(function (item) {
+      var p = 0;
+      (item.keywords || []).forEach(function (kw) {
+        var k = norm(kw);
+        if (t.indexOf(k) !== -1) p += 1 / (df[k] || 1);
+      });
+      if (p > mejorP) { mejorP = p; mejor = item; }
+    });
+    return mejorP >= 0.5 ? mejor.respuesta : null;
+  }
+  function esSaludo(t) {
+    var palabras = norm(t).split(/[^a-z0-9]+/).filter(Boolean);
+    var saludos = ['hola', 'buenas', 'buenos', 'dias', 'tardes', 'noches', 'que', 'tal'];
+    return palabras.length > 0 && palabras.length <= 3 && palabras.every(function (w) { return saludos.indexOf(w) !== -1; });
+  }
+  function esPedir(t) {
+    return t.indexOf('quiero pedir') !== -1 || t.indexOf('quiero comprar') !== -1 || t.indexOf('hacer un pedido') !== -1 || t.indexOf('quiero encargar') !== -1 || t === 'pedir' || t === 'comprar' || t === 'ordenar';
+  }
+  function iniciarPedido() {
+    pedido = {paso:'producto', producto:null};
+    agregarMsg('Claro, te armo tu pedido. ¿Qué producto quieres? Elige uno:', 'bot');
+    ponerChips(CHAT_PRODUCTOS.map(function (p, i) { return {etiqueta:p.corto, valor:'__prod_' + i}; }));
+  }
+  function buscarProducto(texto) {
+    var t = norm(texto);
+    var mejor = null, mejorP = 0;
+    CHAT_PRODUCTOS.forEach(function (p) {
+      var p1 = 0;
+      norm(p.nombre).split(/[^a-z0-9]+/).forEach(function (w) {
+        if (w.length > 3 && t.indexOf(w) !== -1) p1 += 1;
+      });
+      if (t.indexOf(norm(p.corto)) !== -1) p1 += 2;
+      if (p1 > mejorP) { mejorP = p1; mejor = p; }
+    });
+    return mejorP >= 1 ? mejor : null;
+  }
+  function estimarPedido(prod, cant) {
+    if (prod.tipo === 'doomsday') {
+      var c = calcularCotizacion('doomsday', 25, cant);
+      return {unidad:c.unidad, total:c.total};
+    }
+    var unidad = Math.ceil(prod.base * factorMayoreo(cant));
+    return {unidad:unidad, total:unidad * cant};
+  }
+  function procesarEntrada(texto) {
+    var t = (texto || '').trim();
+    if (!t) return;
+    if (t === '__hablar__') {
+      var n0 = agregarMsg('Claro, te paso con Gerry por WhatsApp.', 'bot');
+      agregarBotonWA(n0, 'Hablar con Gerry por WhatsApp', 'Hola, quisiera información del catálogo de Gerry Creative.');
+      chipsPrincipales();
+      return;
+    }
+    if (t.indexOf('__prod_') === 0) {
+      var idx = parseInt(t.slice(7), 10);
+      var prod = CHAT_PRODUCTOS[idx];
+      if (!prod || !pedido) { chipsPrincipales(); return; }
+      agregarMsg(prod.nombre, 'yo');
+      pedido.producto = prod;
+      pedido.paso = 'cantidad';
+      agregarMsg('¿Cuántas piezas de ' + prod.nombre + ' quieres?', 'bot');
+      ponerChips([{etiqueta:'1', valor:'1'}, {etiqueta:'5', valor:'5'}, {etiqueta:'10', valor:'10'}, {etiqueta:'20', valor:'20'}]);
+      return;
+    }
+    agregarMsg(t, 'yo');
+    if (pedido) {
+      if (pedido.paso === 'producto') {
+        var prod2 = buscarProducto(t);
+        if (!prod2) {
+          agregarMsg('No encontré ese producto en el catálogo. Elige uno de los botones o escríbeme por WhatsApp y te lo cotizamos.', 'bot');
+          ponerChips(CHAT_PRODUCTOS.map(function (p, i) { return {etiqueta:p.corto, valor:'__prod_' + i}; }));
+          return;
+        }
+        pedido.producto = prod2;
+        pedido.paso = 'cantidad';
+        agregarMsg('¿Cuántas piezas de ' + prod2.nombre + ' quieres?', 'bot');
+        ponerChips([{etiqueta:'1', valor:'1'}, {etiqueta:'5', valor:'5'}, {etiqueta:'10', valor:'10'}, {etiqueta:'20', valor:'20'}]);
+        return;
+      }
+      if (pedido.paso === 'cantidad') {
+        var cant = parseInt(t.replace(/[^0-9]/g, ''), 10);
+        if (!cant || cant < 1) {
+          agregarMsg('Dime cuántas piezas quieres, con un número. Por ejemplo: 5.', 'bot');
+          return;
+        }
+        var est = estimarPedido(pedido.producto, cant);
+        var cantTexto = cant === 1 ? '1 pieza' : cant + ' piezas';
+        var unidadTexto = pedido.producto.tipo === 'varita' ? 'desde ' + formatoDinero(est.unidad) : formatoDinero(est.unidad);
+        var totalTexto = pedido.producto.tipo === 'varita' ? 'desde ' + formatoDinero(est.total) : formatoDinero(est.total);
+        var resumen = 'Tu pedido (precotización):\n• Producto: ' + pedido.producto.nombre + '\n• Cantidad: ' + cantTexto + '\n• Precio por pieza: ' + unidadTexto + '\n• Total estimado: ' + totalTexto + '\n\nEsto es una precotización; el precio final puede variar según el diseño, tamaño y colores.';
+        var nodo = agregarMsg(resumen, 'bot');
+        var msgWA = 'Hola, quiero pedir del catálogo de Gerry Creative:\n\n• Producto: ' + pedido.producto.nombre + '\n• Cantidad: ' + cantTexto + '\n• Precio por pieza (estimado): ' + unidadTexto + '\n• Total estimado: ' + totalTexto + '\n\nEntiendo que esto es una precotización y que el precio final puede variar según el diseño, tamaño y colores.';
+        agregarBotonWA(nodo, 'Enviar pedido por WhatsApp', msgWA);
+        pedido = null;
+        chipsPrincipales();
+        return;
+      }
+    }
+    var tn = norm(t);
+    if (esSaludo(tn)) {
+      agregarMsg('¡Hola! Soy el asistente del catálogo de Gerry Creative. Pregúntame por precios, cómo pedir o mayoreo, o toca un botón.', 'bot');
+      chipsPrincipales();
+      return;
+    }
+    if (esPedir(tn)) { iniciarPedido(); return; }
+    var r = buscarRespuesta(t);
+    if (r) {
+      agregarMsg(r, 'bot');
+      chipsPrincipales();
+      return;
+    }
+    var nodo2 = agregarMsg('No sé contestar eso, pero Gerry te ayuda por WhatsApp. Te paso tu pregunta ya escrita:', 'bot');
+    agregarBotonWA(nodo2, 'Preguntar por WhatsApp', 'Hola, tengo una pregunta del catálogo: ' + t);
+    chipsPrincipales();
+  }
+  function enviarActual() {
+    var t = entrada.value.trim();
+    if (!t) return;
+    entrada.value = '';
+    procesarEntrada(t);
+  }
+  enviarBtn.addEventListener('click', enviarActual);
+  entrada.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') enviarActual();
+  });
+  cerrarBtn.addEventListener('click', function () { ventana.classList.remove('abierta'); });
+  boton.addEventListener('click', function () {
+    var abierta = ventana.classList.toggle('abierta');
+    if (abierta && !saludoMostrado) {
+      saludoMostrado = true;
+      agregarMsg('¡Hola! Soy el asistente del catálogo de Gerry Creative. Pregúntame por precios, cómo pedir o mayoreo, o toca un botón.', 'bot');
+      chipsPrincipales();
+    }
+    if (abierta) entrada.focus();
+  });
 })();
 </script>
 </body>
